@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detour vs LinkSheet: Android link chooser compared</title>
+  <meta name="description" content="Detour is an independent fork of LinkSheet by 1fexd. See what Detour adds, how the licenses work, and how both install side by side.">
+  <link rel="canonical" href="https://detourapp.pages.dev/detour-vs-linksheet">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Shariqtechie">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Detour">
+  <meta property="og:url" content="https://detourapp.pages.dev/detour-vs-linksheet">
+  <meta property="og:title" content="Detour vs LinkSheet: Android link chooser compared">
+  <meta property="og:description" content="Detour is an independent fork of LinkSheet. See what it adds and how both install side by side.">
+  <meta property="og:image" content="https://detourapp.pages.dev/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Detour, an open-source Android link chooser">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Detour vs LinkSheet: Android link chooser compared">
+  <meta name="twitter:description" content="What Detour adds as an independent fork of LinkSheet, with credit to 1fexd.">
+  <meta name="twitter:image" content="https://detourapp.pages.dev/assets/img/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var pref = 'system';
+      try {
+        var saved = localStorage.getItem('detour-theme');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') pref = saved;
+      } catch (e) {}
+      var systemLight = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+      var light = pref === 'light' || (pref === 'system' && systemLight);
+      d.classList.toggle('light-mode', light);
+      d.setAttribute('data-theme-pref', pref);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', light ? '#F3F4FD' : '#070A18');
+    })();
+  </script>
+  <link rel="preload" href="/assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/material-symbols-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="site-body">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="aurora" aria-hidden="true">
+    <i class="aurora-blob aurora-blob--1"></i>
+    <i class="aurora-blob aurora-blob--2"></i>
+    <i class="aurora-blob aurora-blob--3"></i>
+  </div>
+
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <a href="/" class="brand" aria-label="Detour home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="34" height="34">
+            <defs>
+              <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#5A4CF5"/><stop offset=".52" stop-color="#3D8AEC"/><stop offset="1" stop-color="#20C6E3"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="19" fill="url(#brand-g)"/>
+            <path d="M32 46V35.2C32 31 23 30 23 24.5" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M32 35.2C32 31 41 30 41 24.5" fill="none" stroke="#FFD84D" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M23 16.5l-5 7h10z" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M41 16.5l-5 7h10z" fill="#FFD84D" stroke="#FFD84D" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="32" cy="46" r="3.2" fill="#fff"/>
+          </svg>
+        </span>
+        <span>Detour</span>
+      </a>
+      <div class="nav-links" aria-label="Sections">
+        <a href="/#features" class="nav-link">Features</a>
+        <a href="/#how" class="nav-link">How it works</a>
+        <a href="/#screenshots" class="nav-link">Interface</a>
+        <a href="/#downloads" class="nav-link">Download</a>
+      </div>
+      <div class="theme-switch">
+        <button id="theme-menu-btn" type="button" class="icon-btn" aria-label="Theme: System" title="Theme: System" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+          <span id="theme-icon" class="ms" aria-hidden="true">brightness_auto</span>
+        </button>
+        <div id="theme-menu" class="theme-menu" role="menu" aria-label="Theme" hidden>
+          <button type="button" class="theme-option" role="menuitemradio" data-theme-value="light" aria-checked="false">
+            <span class="ms" aria-hidden="true">light_mode</span>
+            <span class="theme-option-text"><b>Light</b><small>Always use light colors</small></span>
+            <span class="ms theme-check" aria-hidden="true">check</span>
+          </button>
+          <button type="button" class="theme-option" role="menuitemradio" data-theme-value="dark" aria-checked="false">
+            <span class="ms" aria-hidden="true">dark_mode</span>
+            <span class="theme-option-text"><b>Dark</b><small>Always use dark colors</small></span>
+            <span class="ms theme-check" aria-hidden="true">check</span>
+          </button>
+          <button type="button" class="theme-option" role="menuitemradio" data-theme-value="system" aria-checked="false">
+            <span class="ms" aria-hidden="true">brightness_auto</span>
+            <span class="theme-option-text"><b>System</b><small>Match this device</small></span>
+            <span class="ms theme-check" aria-hidden="true">check</span>
+          </button>
+        </div>
+      </div>
+      <a class="icon-btn nav-gh" href="https://github.com/Shariqtechie/Detour" target="_blank" rel="noopener noreferrer" aria-label="Detour on GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.2-3.1-.13-.29-.52-1.46.1-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.75.81 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+      <a href="/#downloads" class="btn btn--primary btn--sm nav-cta">
+        <span class="ms" aria-hidden="true">download</span>Download
+      </a>
+      <button id="nav-toggle" type="button" class="icon-btn nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="ms nav-toggle-open" aria-hidden="true">menu</span>
+        <span class="ms nav-toggle-close" aria-hidden="true">close</span>
+      </button>
+    </nav>
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <a href="/#features">Features</a>
+      <a href="/#how">How it works</a>
+      <a href="/#screenshots">Interface</a>
+      <a href="/#downloads">Download</a>
+      <a href="https://github.com/Shariqtechie/Detour" target="_blank" rel="noopener noreferrer">GitHub source</a>
+      <a href="/#downloads" class="btn btn--primary mobile-menu-cta"><span class="ms" aria-hidden="true">download</span>Download APK</a>
+    </div>
+  </div>
+
+  <main id="main" class="page-main">
+    <div class="container">
+      <header class="page-hero">
+        <span class="eyebrow"><span class="ms" aria-hidden="true">layers</span>Guide</span>
+        <h1 class="page-title">Detour vs LinkSheet</h1>
+        <p class="lead">Detour is an independent, maintained fork of LinkSheet. This page says what that means, what Detour adds, and how to run both at once.</p>
+      </header>
+
+      <div class="page-layout">
+        <article class="article">
+          <h2>Credit where it is due</h2>
+          <p>LinkSheet is the original project by <a href="https://github.com/1fexd" target="_blank" rel="noopener noreferrer">1fexd</a>. It brought this idea to Android: one clean bottom sheet that asks which app should open a link, with saved choices and link tools. LinkSheet itself was first based on OpenLinkWith by tasomaniac.</p>
+          <p>Detour starts from that codebase and is licensed under the same terms for that shared work. Detour is <strong>not</strong> affiliated with LinkSheet or its maintainers. Bugs in Detour should be reported to the <a href="https://github.com/Shariqtechie/Detour/issues" target="_blank" rel="noopener noreferrer">Detour issue tracker</a>, not to the LinkSheet team.</p>
+
+          <h2>What both apps share</h2>
+          <p>Both apps give you the chooser that Android 12 took away. Both use a Material 3 bottom sheet and let you pick an app for a link, choose “Just once” or “Always”, set preferred apps per host, open links in a private tab in supported browsers, and use link tools like ClearURLs, LibRedirect and Amp2Html. Both support work profiles and the app picker for Shizuku. If those are all you need, either app will feel familiar.</p>
+
+          <h2>What Detour adds</h2>
+          <p>Detour is a maintained fork with its own fixes and features on top. In the current stable line (v0.2.0 and v0.1.0) it adds:</p>
+          <ul>
+            <li><strong>Domain rules.</strong> Send <code>example.com</code> (the domain and its subdomains) or <code>*.example.com</code> (subdomains only) to one app. An exact “Always” choice still wins over a rule.</li>
+            <li><strong>Preferred download manager.</strong> Instant file-extension detection plus a fast header check, with a direct handoff to 1DM, ADM, AB DM and FDM.</li>
+            <li><strong>Two-stage download picker.</strong> Tap Download and a second sheet shows the download managers that can take the file. It can be turned off.</li>
+            <li><strong>Hidden apps.</strong> Hide apps you never pick, with All, Installed and System filters. Saved defaults stay.</li>
+            <li><strong>Shizuku manager picker.</strong> Choose which Shizuku manager app is used when several are installed.</li>
+            <li><strong>Built-in updater.</strong> Check for updates in Settings → About, with SHA-256 verification of the APK.</li>
+            <li><strong>Quieter first run.</strong> No donation or Discord prompts, and no data-collection prompt on first install. Logs stay in memory unless you turn persistence on.</li>
+            <li><strong>Sheet fixes.</strong> The grid layout picks the right app when private-browsing entries are present, plus fixes for search and try again on unparsable links.</li>
+          </ul>
+
+          <h3>In the Beta channel</h3>
+          <p>The latest Beta builds add more, marked as Beta because they are still being tested:</p>
+          <ul>
+            <li><strong>Routing rules, leveled up <span class="tag tag--amber">Beta</span>:</strong> safe regex host rules (validated so a pattern cannot freeze the sheet), named targets shared across rules, source-app scoping, a fallback browser when a target app is gone, and a full-screen rule editor.</li>
+            <li><strong>Open unruled links directly:</strong> unruled web links go straight to the fallback browser, skipping the sheet. Rules still win first. Off by default.</li>
+            <li><strong>Updater channels:</strong> stable and beta channels, background checks, resumable downloads, and checksum plus signature checks.</li>
+            <li><strong>Link editing:</strong> edit a link in a popup, with an undo capsule after a share or a ClearURLs clean.</li>
+            <li><strong>One-back close:</strong> a single back gesture closes the sheet at any height. Off by default.</li>
+            <li><strong>Faster sheet:</strong> the app list appears at once while the link preview and download check load in the background.</li>
+          </ul>
+
+          <h2>Install both, pick what works</h2>
+          <p>Detour uses its own application ID, <code>io.github.shariqtechie.detour</code>. That means it installs next to LinkSheet and never replaces it. You can try Detour with no risk, keep your LinkSheet install, and pick the one you prefer in the Android chooser.</p>
+          <p>LinkSheet is still the older, original project and has its own release schedule. Before you switch, check the release notes of both apps on GitHub: features move, and this page describes Detour at the time of writing. If you miss a feature that LinkSheet has, you can keep using it.</p>
+
+          <h2>License, in plain words</h2>
+          <ul>
+            <li><strong>Detour app code:</strong> LinkSheet Public License (LPL), which is based on the Mozilla Public License 2.0.</li>
+            <li><strong>Detour string resources:</strong> GPL-3.0.</li>
+            <li><strong>This website:</strong> GPL-3.0. The bundled libraries keep their own licenses.</li>
+          </ul>
+          <p>Because Detour is a fork, credit and license notices for LinkSheet and its contributors stay in the repository. You can read the full text in the <a href="https://github.com/Shariqtechie/Detour/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">Detour license file</a>.</p>
+
+          <div class="article-note">
+            <b>Try it side by side:</b> Install Detour, keep LinkSheet, and choose <a href="/choose-app-to-open-links-android">which app opens each link</a> in Detour's sheet. If you only want one, uninstall the other. Your Android defaults stay under your control.
+          </div>
+
+          <div class="article-cta">
+            <p><b>Try Detour next to LinkSheet.</b>Get a signed APK from GitHub, or read the source and release notes first.</p>
+            <a class="btn btn--primary" href="/#downloads"><span class="ms" aria-hidden="true">download</span>Download Detour</a>
+            <a class="btn btn--tonal" href="https://github.com/Shariqtechie/Detour" target="_blank" rel="noopener noreferrer"><span class="ms" aria-hidden="true">code</span>View source on GitHub</a>
+          </div>
+        </article>
+
+        <aside class="page-aside" aria-label="More about Detour">
+          <div class="aside-card">
+            <h2>Detour in one line</h2>
+            <p>An open-source Android link chooser and domain router. A maintained fork of LinkSheet.</p>
+            <a class="btn btn--primary btn--sm" href="/#downloads"><span class="ms" aria-hidden="true">download</span>Download APK</a>
+          </div>
+          <nav class="aside-links" aria-label="More guides">
+            <h2>Guides</h2>
+            <a href="/choose-app-to-open-links-android"><span class="ms" aria-hidden="true">link</span>Choose which app opens a link</a>
+            <a href="/download-manager-links-android"><span class="ms" aria-hidden="true">download</span>Send downloads to 1DM, ADM or FDM</a>
+            <a href="/#features"><span class="ms" aria-hidden="true">widgets</span>All features</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/" class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="32" height="32"><rect width="64" height="64" rx="19" fill="url(#brand-g)"/><path d="M32 46V35.2C32 31 23 30 23 24.5" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M32 35.2C32 31 41 30 41 24.5" fill="none" stroke="#FFD84D" stroke-width="4.2" stroke-linecap="round"/><path d="M23 16.5l-5 7h10z" fill="#fff"/><path d="M41 16.5l-5 7h10z" fill="#FFD84D"/><circle cx="32" cy="46" r="3.2" fill="#fff"/></svg></span>Detour</a>
+          <p class="footer-tag">Your links. Your choice.</p>
+        </div>
+        <div class="footer-chips">
+          <a href="https://github.com/Shariqtechie" target="_blank" rel="noopener noreferrer" class="footer-chip"><span class="ms" aria-hidden="true">code</span>Maintainer</a>
+          <a href="https://github.com/Shariqtechie/Detour" target="_blank" rel="noopener noreferrer" class="footer-chip"><span class="ms" aria-hidden="true">terminal</span>Source code</a>
+          <a href="https://github.com/Shariqtechie/Detour/releases" target="_blank" rel="noopener noreferrer" class="footer-chip"><span class="ms" aria-hidden="true">new_releases</span>Releases</a>
+          <a href="https://github.com/Shariqtechie/Detour/issues" target="_blank" rel="noopener noreferrer" class="footer-chip"><span class="ms" aria-hidden="true">bug_report</span>Issues</a>
+        </div>
+      </div>
+      <div class="footer-more">
+        <a href="/choose-app-to-open-links-android"><span class="ms" aria-hidden="true">link</span>Choose which app opens a link</a>
+        <a href="/download-manager-links-android"><span class="ms" aria-hidden="true">download</span>Send downloads to 1DM, ADM or FDM</a>
+        <a href="/detour-vs-linksheet"><span class="ms" aria-hidden="true">layers</span>Detour vs LinkSheet</a>
+      </div>
+      <div class="footer-meta">
+        <span>© <span id="year">2026</span> Detour · Open source under LPL. String resources under GPL-3.0. Independent fork, not affiliated with LinkSheet or its maintainers.</span>
+        <span class="footer-meta-links">
+          <a href="/#features">Features</a>
+          <a href="/#screenshots">Interface</a>
+          <a href="/#downloads">Download</a>
+          <a href="/">Home</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

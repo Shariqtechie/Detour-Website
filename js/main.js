@@ -455,17 +455,41 @@
     }).join('');
   }
 
+  // marked and DOMPurify load on first use, so the page stays light.
+  let mdLibsPromise = null;
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  function ensureMarkdownLibs() {
+    if (window.marked && window.DOMPurify) return Promise.resolve();
+    if (!mdLibsPromise) {
+      mdLibsPromise = Promise.all([
+        loadScript('assets/vendor/marked.min.js'),
+        loadScript('assets/vendor/purify.min.js')
+      ]).catch(() => { mdLibsPromise = null; });
+    }
+    return mdLibsPromise;
+  }
+
   function renderMarkdown(body) {
     if (!body) return '<p>No release notes were published for this build. Check the GitHub release page for details.</p>';
-    let html;
-    if (window.marked && typeof window.marked.parse === 'function') {
-      try { html = window.marked.parse(body, { gfm: true, breaks: true }); }
-      catch (e) { html = null; }
+    let html = null;
+    // Only parse Markdown when the sanitizer is present too.
+    if (window.marked && typeof window.marked.parse === 'function' &&
+        window.DOMPurify && typeof window.DOMPurify.sanitize === 'function') {
+      try {
+        html = window.marked.parse(body, { gfm: true, breaks: true });
+        html = window.DOMPurify.sanitize(html, { USE_PROFILES: { html: true } });
+      } catch (e) { html = null; }
     }
     if (html == null) return '<pre style="white-space:pre-wrap">' + esc(body) + '</pre>';
-    if (window.DOMPurify && typeof window.DOMPurify.sanitize === 'function') {
-      html = window.DOMPurify.sanitize(html, { USE_PROFILES: { html: true } });
-    }
     return html;
   }
 
@@ -484,8 +508,8 @@
       content.scrollTop = 0;
     }
     if (!changelogDialog.open) changelogDialog.showModal();
-    // render on next frame so the dialog opens without a hitch
-    requestAnimationFrame(() => {
+    // Load the Markdown tools on first open, then render.
+    ensureMarkdownLibs().then(() => {
       if (content) {
         content.innerHTML = renderMarkdown(rel.body);
         content.scrollTop = 0;
@@ -626,10 +650,11 @@
     } catch (e) { /* silent */ }
   }
 
+  // Only pages with the download card need release data from GitHub.
   renderChannel();
   renderSummary();
   renderVersionsList();
-  loadReleases();
+  if ($('#dl-version')) loadReleases();
   loadStars();
 
   /* ───────────── FAB ───────────── */

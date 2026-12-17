@@ -42,7 +42,7 @@
 
   /* ───────────── Lenis smooth scroll ───────────── */
   function initLenis() {
-    if (reduceMotion || typeof window.Lenis === 'undefined') return;
+    if (reduceMotion || isTouch || typeof window.Lenis === 'undefined') return;
     lenis = new window.Lenis({
       lerp: 0.09,
       smoothWheel: true,
@@ -232,8 +232,8 @@
       }
 
       tl.fromTo('[data-hero-copy]',
-        { y: 26, filter: 'blur(8px)' },
-        { y: 0, filter: 'blur(0px)', duration: 0.9, stagger: 0.09, clearProps: 'transform,filter' }, 0.72);
+        { y: 26 },
+        { y: 0, duration: 0.9, stagger: 0.09, clearProps: 'transform' }, 0.72);
 
       tl.fromTo('[data-hero-cta]',
         { y: 22 },
@@ -459,26 +459,64 @@
     }
 
     initLenis();
-    initNav();
-    initTextReveals();
-    initScrollReveals();
-    initParallax();
-    initCounters();
-    initMarquee();
-    initMagnetic();
-    initCursor();
-    initSpotlight();
-    initHeroScrub();
-
     initHero().then(() => initMouseParallax());
     if (!$('[data-hero-root]')) initMouseParallax();
 
-    const refresh = () => ScrollTrigger.refresh();
+    // Everything below the fold waits for the first scroll or tap. Nothing
+    // below the fold is on screen before that, so the first load stays light
+    // and the browser can answer taps right away.
+    const deferred = [
+      initHeroScrub,
+      initNav,
+      initTextReveals,
+      initScrollReveals,
+      initCounters,
+      initMarquee,
+      initParallax,
+      initMagnetic,
+      initCursor,
+      initSpotlight
+    ];
+    let deferredDone = false;
+    const runDeferred = () => {
+      if (deferredDone) return;
+      deferredDone = true;
+      ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
+        window.removeEventListener(evt, onFirstInput);
+      });
+      deferred.forEach((fn) => fn());
+      ScrollTrigger.refresh();
+    };
+    const onFirstInput = () => {
+      setTimeout(runDeferred, 0);
+    };
+    if (window.scrollY > 0) {
+      runDeferred();
+    } else {
+      ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
+        window.addEventListener(evt, onFirstInput, { passive: true, once: false });
+      });
+      // Also wake up when the first section below the hero comes near the screen.
+      const firstBelow = $('.marquee') || $('#features');
+      if (firstBelow && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            io.disconnect();
+            onFirstInput();
+          }
+        }, { rootMargin: '200px 0px' });
+        io.observe(firstBelow);
+      }
+    }
+
+    // One layout refresh when fonts and images settle, not a pile of them.
+    let refreshTimer = null;
+    const refresh = () => {
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 150);
+    };
     window.addEventListener('load', refresh);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
-    // Images in the gallery and release cards can change page height after load.
-    setTimeout(refresh, 900);
-    setTimeout(refresh, 2400);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
