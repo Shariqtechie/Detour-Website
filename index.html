@@ -80,14 +80,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,100..140,430..880&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;icon_names=add,add_circle,alt_route,android,apps,arrow_back,arrow_outward,arrow_upward,auto_awesome,auto_fix_high,autorenew,battery_full,bolt,brightness_auto,bug_report,call_split,check,check_circle,chevron_left,chevron_right,close,code,content_copy,dark_mode,description,download,download_for_offline,expand_more,favorite,folder_zip,graphic_eq,history,home,layers,light_mode,link,list_alt,local_fire_department,lock,menu,new_releases,open_in_new,photo_library,play_circle,policy,public,rule,shield,shortcut,signal_cellular_alt,smart_display,south,star,support_agent,system_update,terminal,touch_app,verified,verified_user,visibility_off,widgets,work&amp;display=block" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="site-body">
 
-  <a class="skip-link" href="#features">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <div class="cursor" data-cursor aria-hidden="true"><span data-cursor-label></span></div>
 
@@ -171,20 +171,20 @@
     </div>
   </div>
 
-  <main>
+  <main id="main">
     <!-- ══════════════ HERO ══════════════ -->
     <section class="hero" data-hero-root>
       <div class="container hero-grid">
         <div class="hero-copy">
           <span class="eyebrow" data-hero-copy>
-            <i class="pulse-dot" aria-hidden="true"></i>Open source · Built for Android
+            <i class="pulse-dot" aria-hidden="true"></i>Open-source Android link chooser
           </span>
           <h1 class="display" data-hero-title>
             <span class="hero-line">Your links.</span>
             <span class="hero-line grad-text">Your choice.</span>
           </h1>
           <p class="lead" data-hero-copy>
-            Detour puts you back in charge of every tap. Pick the app that opens each link, set rules once, and skip the guesswork. No ads. No telemetry. Ever.
+            Detour lets you choose which app opens a link on Android. Set domain rules once, send downloads to your download manager, and keep every tap yours. Free, open source, no ads, no telemetry.
           </p>
           <div class="hero-cta">
             <span class="magnetic" data-magnetic="0.2" data-hero-cta data-cursor-label="Download">
@@ -374,7 +374,7 @@
         <div class="sec-head">
           <div>
             <span class="eyebrow" data-reveal="fade-up"><span class="ms" aria-hidden="true">widgets</span>Features</span>
-            <h2 class="h2" data-motion-text="words">Small app. Total control.</h2>
+            <h2 class="h2" data-motion-text="words">Link handling features</h2>
           </div>
           <p class="lead" data-reveal="fade-up">Everything you need to send every link to the right place — and nothing that gets in your way.</p>
         </div>
@@ -497,7 +497,7 @@
         <div class="sec-head">
           <div>
             <span class="eyebrow" data-reveal="fade-up"><span class="ms" aria-hidden="true">bolt</span>How it works</span>
-            <h2 class="h2" data-motion-text="words">Three checks. One tap.</h2>
+            <h2 class="h2" data-motion-text="words">How Detour picks the app</h2>
           </div>
           <p class="lead" data-reveal="fade-up">Detour sits between the link and your apps. It answers one question fast: where should this go?</p>
         </div>
@@ -559,7 +559,7 @@
 
           <div class="people">
             <a class="person" href="https://github.com/Shariqtechie" target="_blank" rel="noopener noreferrer">
-              <img src="assets/img/maintainer.png" alt="" width="52" height="52" loading="lazy">
+              <img src="assets/img/maintainer.webp" alt="" width="52" height="52" loading="lazy" decoding="async">
               <div>
                 <b><span class="ms" aria-hidden="true">verified</span>Shariqtechie</b>
                 <small>Maintainer</small>
@@ -570,7 +570,7 @@
               <span class="person-avatar"><span class="ms" aria-hidden="true">new_releases</span></span>
               <div>
                 <b>Latest stable release</b>
-                <small id="oss-version">Checking…</small>
+                <small id="oss-version">See the latest stable release on GitHub</small>
               </div>
             </div>
             <a class="person person--plain person--offset" href="https://github.com/LinkSheet/LinkSheet" target="_blank" rel="noopener noreferrer">
@@ -592,7 +592,7 @@
         <div class="shots-head">
           <div>
             <span class="eyebrow" data-reveal="fade-up"><span class="ms" aria-hidden="true">photo_library</span>The interface</span>
-            <h2 class="h2" data-motion-text="words">A closer look.</h2>
+            <h2 class="h2" data-motion-text="words">Detour screenshots</h2>
           </div>
           <button id="shots-toggle" type="button" class="round-btn" aria-label="Collapse screenshots" aria-expanded="true" aria-controls="shots-content">
             <span class="ms" aria-hidden="true">expand_more</span>
@@ -620,25 +620,25 @@
                   <div class="shots-viewport" id="shots-viewport">
                     <div class="shots-track" id="shots-track">
                       <article class="shot-slide" data-title="Open with" data-desc="A clean sheet lists every app that can take the link. Pick one, or choose Always to remember it.">
-                        <div class="device-frame" data-cursor-label="Drag"><img src="assets/img/screenshot1.png" width="1242" height="2688" alt="Detour bottom sheet showing apps that can open a link" loading="lazy"></div>
+                        <div class="device-frame" data-cursor-label="Drag"><img src="assets/img/screenshot1.webp" width="621" height="1344" alt="Detour “Open with” sheet listing apps that can open a link" loading="lazy" decoding="async"></div>
                       </article>
                       <article class="shot-slide" data-title="Every setting in reach" data-desc="Apps, sheet behavior, link tools, theme, and updates sit in one tidy list.">
-                        <div class="device-frame" data-cursor-label="Drag"><img src="assets/img/screenshot2.png" width="1242" height="2688" alt="Detour settings screen" loading="lazy"></div>
+                        <div class="device-frame" data-cursor-label="Drag"><img src="assets/img/screenshot2.webp" width="621" height="1344" alt="Detour settings screen with apps, sheet and link sections" loading="lazy" decoding="async"></div>
                       </article>
                       <article class="shot-slide" data-title="Preferred apps" data-desc="Pick which links an app opens by default, host by host. Useful for YouTube, music, and maps.">
-                        <div class="device-frame" data-cursor-label="Drag"><img src="assets/img/screenshot3.png" width="1242" height="2688" alt="Preferred apps dialog with hosts to remember" loading="lazy"></div>
+                        <div class="device-frame" data-cursor-label="Drag"><img src="assets/img/screenshot3.webp" width="621" height="1344" alt="Preferred apps dialog with hosts to remember" loading="lazy" decoding="async"></div>
                       </article>
                       <article class="shot-slide" data-title="Preferred browser" data-desc="Always ask, limit the sheet to a whitelist, or skip browsers entirely and keep only native apps.">
-                        <div class="device-frame" data-cursor-label="Drag"><img src="assets/img/screenshot4.png" width="1242" height="2688" alt="Preferred browser settings" loading="lazy"></div>
+                        <div class="device-frame" data-cursor-label="Drag"><img src="assets/img/screenshot4.webp" width="621" height="1344" alt="Preferred browser settings with ask, whitelist and skip options" loading="lazy" decoding="async"></div>
                       </article>
                       <article class="shot-slide" data-title="Who can open links" data-desc="See every installed app that can handle links, and turn automatic opening on or off.">
-                        <div class="device-frame" data-cursor-label="Drag"><img src="assets/img/screenshot5.png" width="1242" height="2688" alt="List of apps which can open links" loading="lazy"></div>
+                        <div class="device-frame" data-cursor-label="Drag"><img src="assets/img/screenshot5.webp" width="621" height="1344" alt="List of installed apps that can open links" loading="lazy" decoding="async"></div>
                       </article>
                       <article class="shot-slide" data-title="Shape the sheet" data-desc="Sort apps by usage, add copy and share buttons, enable single tap, show package names, and more.">
-                        <div class="device-frame" data-cursor-label="Drag"><img src="assets/img/screenshot6.png" width="1242" height="2688" alt="Bottom sheet settings with switches" loading="lazy"></div>
+                        <div class="device-frame" data-cursor-label="Drag"><img src="assets/img/screenshot6.webp" width="621" height="1344" alt="Bottom sheet settings with switches" loading="lazy" decoding="async"></div>
                       </article>
                       <article class="shot-slide" data-title="Link manipulation" data-desc="ClearURLs, FastForward rules, and redirect following — each one is a switch you control.">
-                        <div class="device-frame" data-cursor-label="Drag"><img src="assets/img/screenshot7.png" width="1242" height="2688" alt="Links settings with ClearURLs and redirect switches" loading="lazy"></div>
+                        <div class="device-frame" data-cursor-label="Drag"><img src="assets/img/screenshot7.webp" width="621" height="1344" alt="Links settings with ClearURLs and redirect following switches" loading="lazy" decoding="async"></div>
                       </article>
                     </div>
                   </div>
@@ -653,31 +653,31 @@
 
               <aside class="shots-rail" aria-label="Quick preview" data-lenis-prevent>
                 <button type="button" class="shot-preview is-active" data-shot="0">
-                  <span class="shot-thumb"><img src="assets/img/screenshot1.png" alt="" width="54" height="117" loading="lazy"></span>
+                  <span class="shot-thumb"><img src="assets/img/screenshot1-thumb.webp" alt="" width="108" height="234" loading="lazy" decoding="async"></span>
                   <span class="shot-preview-text"><b>Open with</b><small>Pick the app. Or pick Always.</small></span>
                 </button>
                 <button type="button" class="shot-preview" data-shot="1">
-                  <span class="shot-thumb"><img src="assets/img/screenshot2.png" alt="" width="54" height="117" loading="lazy"></span>
+                  <span class="shot-thumb"><img src="assets/img/screenshot2-thumb.webp" alt="" width="108" height="234" loading="lazy" decoding="async"></span>
                   <span class="shot-preview-text"><b>Every setting in reach</b><small>One tidy settings list.</small></span>
                 </button>
                 <button type="button" class="shot-preview" data-shot="2">
-                  <span class="shot-thumb"><img src="assets/img/screenshot3.png" alt="" width="54" height="117" loading="lazy"></span>
+                  <span class="shot-thumb"><img src="assets/img/screenshot3-thumb.webp" alt="" width="108" height="234" loading="lazy" decoding="async"></span>
                   <span class="shot-preview-text"><b>Preferred apps</b><small>Host by host defaults.</small></span>
                 </button>
                 <button type="button" class="shot-preview" data-shot="3">
-                  <span class="shot-thumb"><img src="assets/img/screenshot4.png" alt="" width="54" height="117" loading="lazy"></span>
+                  <span class="shot-thumb"><img src="assets/img/screenshot4-thumb.webp" alt="" width="108" height="234" loading="lazy" decoding="async"></span>
                   <span class="shot-preview-text"><b>Preferred browser</b><small>Ask, whitelist, or skip.</small></span>
                 </button>
                 <button type="button" class="shot-preview" data-shot="4">
-                  <span class="shot-thumb"><img src="assets/img/screenshot5.png" alt="" width="54" height="117" loading="lazy"></span>
+                  <span class="shot-thumb"><img src="assets/img/screenshot5-thumb.webp" alt="" width="108" height="234" loading="lazy" decoding="async"></span>
                   <span class="shot-preview-text"><b>Who can open links</b><small>See every link handler.</small></span>
                 </button>
                 <button type="button" class="shot-preview" data-shot="5">
-                  <span class="shot-thumb"><img src="assets/img/screenshot6.png" alt="" width="54" height="117" loading="lazy"></span>
+                  <span class="shot-thumb"><img src="assets/img/screenshot6-thumb.webp" alt="" width="108" height="234" loading="lazy" decoding="async"></span>
                   <span class="shot-preview-text"><b>Shape the sheet</b><small>Switch on what you use.</small></span>
                 </button>
                 <button type="button" class="shot-preview" data-shot="6">
-                  <span class="shot-thumb"><img src="assets/img/screenshot7.png" alt="" width="54" height="117" loading="lazy"></span>
+                  <span class="shot-thumb"><img src="assets/img/screenshot7-thumb.webp" alt="" width="108" height="234" loading="lazy" decoding="async"></span>
                   <span class="shot-preview-text"><b>Link manipulation</b><small>Clean links before they open.</small></span>
                 </button>
               </aside>
@@ -712,7 +712,7 @@
         <div class="sec-head">
           <div>
             <span class="eyebrow" data-reveal="fade-up"><span class="ms" aria-hidden="true">download</span>Download</span>
-            <h2 class="h2" data-motion-text="words">Get Detour.</h2>
+            <h2 class="h2" data-motion-text="words">Download Detour for Android</h2>
           </div>
           <p class="lead" data-reveal="fade-up">Signed release APKs straight from GitHub. Installs next to LinkSheet — it never replaces it.</p>
         </div>
@@ -733,7 +733,7 @@
                 <button type="button" role="tab" class="seg-btn is-active" aria-selected="true" data-channel="stable">Stable</button>
                 <button type="button" role="tab" class="seg-btn" aria-selected="false" data-channel="beta">Beta</button>
               </div>
-              <span class="version-chip" id="dl-version">Checking releases…</span>
+              <span class="version-chip" id="dl-version">See latest release on GitHub</span>
             </div>
 
             <div class="dl-actions">
@@ -744,7 +744,7 @@
 
             <div class="dl-highlight">
               <span class="ms" aria-hidden="true">auto_awesome</span>
-              <p><b id="dl-highlight-title">Latest:</b> <span id="dl-highlight-text">Loading release notes…</span></p>
+              <p><b id="dl-highlight-title">Latest:</b> <span id="dl-highlight-text">see the release notes on GitHub.</span></p>
             </div>
 
             <div class="dl-foot">
@@ -805,7 +805,19 @@
 
         <!-- FAQ -->
         <div class="faq" data-reveal-group>
-          <h3 class="faq-title" data-reveal-item>Quick answers</h3>
+          <h2 class="faq-title" data-reveal-item>Frequently asked questions</h2>
+          <details class="faq-item" data-reveal-item>
+            <summary>How do I choose which app opens a link on Android?<span class="ms" aria-hidden="true">add</span></summary>
+            <p>Install Detour and let it handle your links. When you tap a link, a sheet lists the apps that can open it. Pick “Just once” or “Always”.</p>
+          </details>
+          <details class="faq-item" data-reveal-item>
+            <summary>Is Detour the same as LinkSheet?<span class="ms" aria-hidden="true">add</span></summary>
+            <p>No. Detour is an independent, maintained fork of LinkSheet with its own app ID, so both can be installed together. It is not affiliated with LinkSheet or its maintainers.</p>
+          </details>
+          <details class="faq-item" data-reveal-item>
+            <summary>Is Detour free?<span class="ms" aria-hidden="true">add</span></summary>
+            <p>Yes. It is open source, with no ads and no telemetry.</p>
+          </details>
           <details class="faq-item" data-reveal-item>
             <summary>Will Detour replace my LinkSheet install?<span class="ms" aria-hidden="true">add</span></summary>
             <p>No. Detour has its own application ID (<code>io.github.shariqtechie.detour</code>), so both can live on your phone at the same time.</p>
@@ -904,12 +916,12 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Motion + site scripts (local copies, no CDN needed) -->
-  <script src="assets/vendor/gsap.min.js"></script>
-  <script src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="assets/vendor/lenis.min.js"></script>
-  <script src="assets/vendor/marked.min.js"></script>
-  <script src="assets/vendor/purify.min.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/motion.js"></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/vendor/marked.min.js" defer></script>
+  <script src="assets/vendor/purify.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/motion.js" defer></script>
 </body>
 </html>

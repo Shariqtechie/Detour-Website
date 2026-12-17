@@ -902,9 +902,8 @@ html.has-motion [data-reveal],
 html.has-motion [data-reveal-item],
 html.has-motion [data-hero-shape],
 html.has-motion [data-hero-img],
-html.has-motion [data-hero-copy],
-html.has-motion [data-hero-cta],
 html.has-motion [data-hero-float] { visibility: hidden; }
+/* Hero title, copy and buttons are never hidden: they paint on first load. */
 
 /* ══════════════ Responsive ══════════════ */
 @media (max-width: 1023px) {

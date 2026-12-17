@@ -223,20 +223,21 @@
         { autoAlpha: 0, y: 70, scale: 0.94 },
         { autoAlpha: 1, y: 0, scale: 1, duration: 1.45, ease: 'expo.out' }, 0.2);
 
+      // Hero title, copy and buttons stay visible from first paint.
+      // Only transform (and a soft blur for the copy) is animated.
       if (title) {
-        gsap.set(title, { autoAlpha: 1 });
         tl.fromTo(words,
-          { yPercent: 118, autoAlpha: 0 },
-          { yPercent: 0, autoAlpha: 1, duration: 1.05, stagger: 0.06, clearProps: 'transform,opacity,visibility,filter,willChange' }, 0.32);
+          { yPercent: 118 },
+          { yPercent: 0, duration: 1.05, stagger: 0.06, clearProps: 'transform,willChange' }, 0.32);
       }
 
       tl.fromTo('[data-hero-copy]',
-        { y: 26, autoAlpha: 0, filter: 'blur(8px)' },
-        { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.9, stagger: 0.09, clearProps: 'filter' }, 0.72);
+        { y: 26, filter: 'blur(8px)' },
+        { y: 0, filter: 'blur(0px)', duration: 0.9, stagger: 0.09, clearProps: 'transform,filter' }, 0.72);
 
       tl.fromTo('[data-hero-cta]',
-        { y: 22, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: 0.85, stagger: 0.08 }, 1.0);
+        { y: 22 },
+        { y: 0, duration: 0.85, stagger: 0.08, clearProps: 'transform' }, 1.0);
 
       tl.fromTo('[data-hero-float]',
         { y: 28, autoAlpha: 0, scale: 0.9 },
