@@ -42,25 +42,96 @@
     toastTimer = setTimeout(() => toast.classList.remove('is-on'), 2300);
   }
 
-  /* ───────────── Theme ───────────── */
-  const themeBtn = $('#theme-toggle');
+  /* ───────────── Theme (Light / Dark / System) ───────────── */
+  const THEME_KEY = 'detour-theme';
+  const THEME_VALUES = ['light', 'dark', 'system'];
+  const THEME_ICON = { light: 'light_mode', dark: 'dark_mode', system: 'brightness_auto' };
+  const THEME_LABEL = { light: 'Light', dark: 'Dark', system: 'System' };
+  const mqlLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  const themeBtn = $('#theme-menu-btn');
+  const themeMenu = $('#theme-menu');
   const themeIcon = $('#theme-icon');
   const metaTheme = $('meta[name="theme-color"]');
+  const rootEl = document.documentElement;
+
+  function getThemePref() {
+    const attr = rootEl.getAttribute('data-theme-pref');
+    return THEME_VALUES.includes(attr) ? attr : 'system';
+  }
+
   function syncTheme() {
-    const light = document.documentElement.classList.contains('light-mode');
-    if (themeIcon) themeIcon.textContent = light ? 'dark_mode' : 'light_mode';
+    const pref = getThemePref();
+    const light = rootEl.classList.contains('light-mode');
+    if (themeIcon) themeIcon.textContent = THEME_ICON[pref];
     if (themeBtn) {
-      themeBtn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
-      themeBtn.setAttribute('title', light ? 'Switch to dark mode' : 'Switch to light mode');
+      themeBtn.setAttribute('aria-label', 'Theme: ' + THEME_LABEL[pref]);
+      themeBtn.setAttribute('title', 'Theme: ' + THEME_LABEL[pref]);
+    }
+    if (themeMenu) {
+      $$('.theme-option', themeMenu).forEach((b) => {
+        const on = b.dataset.themeValue === pref;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-checked', String(on));
+      });
     }
     if (metaTheme) metaTheme.setAttribute('content', light ? '#F3F4FD' : '#070A18');
   }
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const light = document.documentElement.classList.toggle('light-mode');
-      try { localStorage.setItem('detour-theme', light ? 'light' : 'dark'); } catch (e) {}
-      syncTheme();
+
+  function applyTheme(pref, persist) {
+    if (!THEME_VALUES.includes(pref)) pref = 'system';
+    const light = pref === 'light' || (pref === 'system' && !!(mqlLight && mqlLight.matches));
+    rootEl.classList.toggle('light-mode', light);
+    rootEl.setAttribute('data-theme-pref', pref);
+    if (persist) { try { localStorage.setItem(THEME_KEY, pref); } catch (e) {} }
+    syncTheme();
+  }
+
+  function setThemeMenu(open) {
+    if (!themeBtn || !themeMenu) return;
+    themeMenu.hidden = !open;
+    themeBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      const current = $('.theme-option.is-active', themeMenu) || $('.theme-option', themeMenu);
+      if (current) current.focus({ preventScroll: true });
+    }
+  }
+
+  if (themeBtn && themeMenu) {
+    themeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setThemeMenu(themeMenu.hidden);
     });
+    themeMenu.addEventListener('click', (e) => {
+      const opt = e.target.closest('[data-theme-value]');
+      if (!opt) return;
+      applyTheme(opt.dataset.themeValue, true);
+      setThemeMenu(false);
+      themeBtn.focus({ preventScroll: true });
+    });
+    themeMenu.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      const opts = $$('.theme-option', themeMenu);
+      const i = opts.indexOf(document.activeElement);
+      if (i === -1) return;
+      e.preventDefault();
+      opts[(i + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length].focus();
+    });
+    document.addEventListener('click', (e) => {
+      if (!themeMenu.hidden && !e.target.closest('.theme-switch')) setThemeMenu(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !themeMenu.hidden) {
+        setThemeMenu(false);
+        themeBtn.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  // Follow the device theme live while "System" is selected.
+  if (mqlLight) {
+    const onSystemChange = () => { if (getThemePref() === 'system') applyTheme('system', false); };
+    if (mqlLight.addEventListener) mqlLight.addEventListener('change', onSystemChange);
+    else if (mqlLight.addListener) mqlLight.addListener(onSystemChange);
   }
   syncTheme();
 
@@ -76,6 +147,7 @@
   if (navToggle && mobileMenu) {
     navToggle.addEventListener('click', (e) => {
       e.stopPropagation();
+      setThemeMenu(false);
       setMenu(mobileMenu.hidden);
     });
     mobileMenu.addEventListener('click', (e) => {

@@ -9,14 +9,14 @@ Live site: https://shariqtechie.github.io/Detour-Website/
 
 - `index.html` — the whole one-page site.
 - `css/styles.css` — the design system, light/dark themes, responsive layout, and motion states.
-- `js/main.js` — theme switch, mobile menu, interactive phone preview, screenshot gallery, live GitHub release data, download menu, changelog and version dialogs, FAQ, FAB.
+- `js/main.js` — theme menu (Light, Dark, System), mobile menu, interactive phone preview, screenshot gallery, live GitHub release data, download menu, changelog and version dialogs, FAQ, FAB.
 - `js/motion.js` — GSAP + ScrollTrigger + Lenis motion: smooth scroll, hero sequence, scroll reveals, parallax, magnetic buttons, cursor, spotlight cards, counters, marquee.
 - `assets/img/` — Detour icon, maintainer avatar, and the seven app screenshots.
 - `assets/vendor/` — local copies of GSAP, ScrollTrigger, Lenis, marked, and DOMPurify, so motion and dialogs work without a CDN.
 
 ## Highlights
 
-- Dark and light themes that use Detour's violet, blue, cyan, and amber brand colors.
+- Light, dark, and system themes. The site follows the device theme on first visit and remembers your choice. All three use Detour's violet, blue, cyan, and amber brand colors.
 - A live interactive phone preview with three screens: the chooser bottom sheet, routing rules, and the download picker.
 - Twelve feature cards, including a **Beta** card for the upcoming `feature/routing-rules` branch: safe regex host rules, named targets, source-app scoping, fallback browser, and the full-screen rule editor.
 - Screenshot carousel with thumbnails, dots, drag/swipe, arrow keys, and a collapse button.
