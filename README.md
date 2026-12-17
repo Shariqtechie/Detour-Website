@@ -26,7 +26,7 @@ This repo holds the static marketing site for Detour: one main HTML page that pr
 - **Motion.** GSAP + ScrollTrigger + Lenis for the hero sequence, scroll reveals, parallax, magnetic buttons, custom cursor, spotlight cards, counters, and a scrolling marquee.
 - **Responsive and accessible.** Works on phones, tablets, and desktops. Respects `prefers-reduced-motion`. Skip link, focus styles, ARIA labels, and keyboard support for menus and dialogs.
 - **Search and sharing.** Canonical URL, Open Graph and Twitter tags, a 1200×630 share image, JSON-LD structured data, `robots.txt`, `sitemap.xml`, web manifest, icons, and a branded 404 page.
-- **Guide pages.** Plain static pages for choosing an app for links, sending downloads to a download manager, and Detour vs LinkSheet. They reuse `css/styles.css`, the nav and the footer.
+- **Guide pages.** Plain static pages for choosing an app for links, sending downloads to a download manager, and Detour vs LinkSheet. They reuse the homepage shell: nav, mobile menu, theme menu, footer, background shapes, cards, buttons, download card and the same motion hooks. The 404 page uses that shell too.
 
 ## Tech stack
 

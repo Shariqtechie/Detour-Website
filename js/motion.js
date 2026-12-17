@@ -478,10 +478,11 @@
       initSpotlight
     ];
     let deferredDone = false;
+    const wakeEvents = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'pointermove', 'keydown'];
     const runDeferred = () => {
       if (deferredDone) return;
       deferredDone = true;
-      ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
+      wakeEvents.forEach((evt) => {
         window.removeEventListener(evt, onFirstInput);
       });
       deferred.forEach((fn) => fn());
@@ -493,11 +494,11 @@
     if (window.scrollY > 0) {
       runDeferred();
     } else {
-      ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
+      wakeEvents.forEach((evt) => {
         window.addEventListener(evt, onFirstInput, { passive: true, once: false });
       });
       // Also wake up when the first section below the hero comes near the screen.
-      const firstBelow = $('.marquee') || $('#features');
+      const firstBelow = $('.marquee') || $('#features') || $('#downloads') || $('[data-reveal]') || $('[data-parallax-layer]');
       if (firstBelow && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries) => {
           if (entries.some((entry) => entry.isIntersecting)) {
@@ -506,6 +507,8 @@
           }
         }, { rootMargin: '200px 0px' });
         io.observe(firstBelow);
+      } else if (!firstBelow) {
+        onFirstInput();
       }
     }
 

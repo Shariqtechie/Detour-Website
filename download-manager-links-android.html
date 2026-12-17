@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Send downloads to 1DM, ADM or FDM on Android | Detour</title>
-  <meta name="description" content="How Detour spots download links and hands them to 1DM, ADM, AB DM or FDM. See what the extension and header check do.">
+  <title>Send download links to 1DM, ADM or FDM on Android</title>
+  <meta name="description" content="How Detour spots download links, picks the installed download manager that can take the file, and hands it over in two taps.">
   <link rel="canonical" href="https://detourapp.pages.dev/download-manager-links-android">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Shariqtechie">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Detour">
   <meta property="og:url" content="https://detourapp.pages.dev/download-manager-links-android">
-  <meta property="og:title" content="Send download links to 1DM, ADM or FDM">
-  <meta property="og:description" content="Detour spots download links and hands them to your download manager. Here is how detection and the handoff work.">
+  <meta property="og:title" content="Send download links to 1DM, ADM or FDM on Android">
+  <meta property="og:description" content="How Detour detects downloads and hands them to the download manager you choose.">
   <meta property="og:image" content="https://detourapp.pages.dev/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Detour, an open-source Android link chooser">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Send download links to 1DM, ADM or FDM">
-  <meta name="twitter:description" content="Spot download links and hand them to your download manager with Detour.">
+  <meta name="twitter:title" content="Send download links to 1DM, ADM or FDM on Android">
+  <meta name="twitter:description" content="Detour detects downloads and hands them to your download manager in two taps.">
   <meta name="twitter:image" content="https://detourapp.pages.dev/assets/img/og.png">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
@@ -39,8 +39,13 @@
       d.setAttribute('data-theme-pref', pref);
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', light ? '#F3F4FD' : '#070A18');
+      if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('has-motion');
+        setTimeout(function () { if (!window.__detourMotion) d.classList.remove('has-motion'); }, 5000);
+      }
     })();
   </script>
+  <link rel="stylesheet" href="/assets/vendor/lenis.css">
   <link rel="preload" href="/assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/material-symbols-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
@@ -48,6 +53,8 @@
 <body class="site-body">
 
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="cursor" data-cursor aria-hidden="true"><span data-cursor-label></span></div>
 
   <div class="aurora" aria-hidden="true">
     <i class="aurora-blob aurora-blob--1"></i>
@@ -55,11 +62,12 @@
     <i class="aurora-blob aurora-blob--3"></i>
   </div>
 
+  <!-- ══════════════ NAV ══════════════ -->
   <div class="nav-wrap">
     <nav class="nav" aria-label="Main">
-      <a href="/" class="brand" aria-label="Detour home">
+      <a href="#top" class="brand" aria-label="Detour home">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="34" height="34">
+          <svg viewBox="0 0 64 64" width="34" height="34" role="img">
             <defs>
               <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#5A4CF5"/><stop offset=".52" stop-color="#3D8AEC"/><stop offset="1" stop-color="#20C6E3"/>
@@ -75,12 +83,15 @@
         </span>
         <span>Detour</span>
       </a>
+
       <div class="nav-links" aria-label="Sections">
+        <i class="nav-pill" aria-hidden="true"></i>
         <a href="/#features" class="nav-link">Features</a>
         <a href="/#how" class="nav-link">How it works</a>
         <a href="/#screenshots" class="nav-link">Interface</a>
-        <a href="/#downloads" class="nav-link">Download</a>
+        <a href="#downloads" class="nav-link">Download</a>
       </div>
+
       <div class="theme-switch">
         <button id="theme-menu-btn" type="button" class="icon-btn" aria-label="Theme: System" title="Theme: System" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
           <span id="theme-icon" class="ms" aria-hidden="true">brightness_auto</span>
@@ -106,7 +117,7 @@
       <a class="icon-btn nav-gh" href="https://github.com/Shariqtechie/Detour" target="_blank" rel="noopener noreferrer" aria-label="Detour on GitHub" title="GitHub">
         <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.2-3.1-.13-.29-.52-1.46.1-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.75.81 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
       </a>
-      <a href="/#downloads" class="btn btn--primary btn--sm nav-cta">
+      <a href="#downloads" class="btn btn--primary btn--sm nav-cta" data-magnetic="0.15">
         <span class="ms" aria-hidden="true">download</span>Download
       </a>
       <button id="nav-toggle" type="button" class="icon-btn nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
@@ -114,96 +125,389 @@
         <span class="ms nav-toggle-close" aria-hidden="true">close</span>
       </button>
     </nav>
+
     <div id="mobile-menu" class="mobile-menu" hidden>
       <a href="/#features">Features</a>
       <a href="/#how">How it works</a>
       <a href="/#screenshots">Interface</a>
-      <a href="/#downloads">Download</a>
+      <a href="#downloads">Download</a>
       <a href="https://github.com/Shariqtechie/Detour" target="_blank" rel="noopener noreferrer">GitHub source</a>
-      <a href="/#downloads" class="btn btn--primary mobile-menu-cta"><span class="ms" aria-hidden="true">download</span>Download APK</a>
+      <a href="#downloads" class="btn btn--primary mobile-menu-cta"><span class="ms" aria-hidden="true">download</span>Download APK</a>
     </div>
   </div>
 
-  <main id="main" class="page-main">
-    <div class="container">
-      <header class="page-hero">
-        <span class="eyebrow"><span class="ms" aria-hidden="true">download</span>Guide</span>
-        <h1 class="page-title">Send download links to 1DM, ADM or FDM</h1>
-        <p class="lead">A file link is still a web link. Detour checks whether the link is a download, then hands it to the download manager you choose.</p>
-      </header>
-
-      <div class="page-layout">
-        <article class="article">
-          <h2>Why download links land in the browser</h2>
-          <p>When an app shares a link such as <code>https://example.com/project-assets.zip</code>, Android treats it as a normal web link. Browsers claim web links, so the chooser shows browsers. Your download manager may handle <code>http</code> and <code>https</code> too, but it often sits at the end of the list or is hidden behind “Open with”.</p>
-          <p>Some sites also hide the file behind a redirect or a page that only sends the real file later. The file extension is not always in the link. That is why a check of the link alone is not enough.</p>
-
-          <h2>How Detour spots a download</h2>
-          <p>Detour uses two checks, in this order:</p>
-          <ol>
-            <li><strong>File extension.</strong> If the link ends in a known file extension, Detour knows it is a download right away. This is instant and needs no network request.</li>
-            <li><strong>Header check.</strong> If the extension does not say, and the downloader feature is on, Detour asks the server with a <code>HEAD</code> request or a ranged <code>GET</code>. It has a 2 second budget. The reply shows the file type and whether the server marks the link as an attachment.</li>
-          </ol>
-          <p>When the download check is still running, the Download button in the sheet shows a spinner. When an answer is ready, the button appears. The answer for a link is remembered for five minutes, so opening the same link again does not ask the server twice. A failed check is tried again later.</p>
-
-          <h2>Which apps can take the file</h2>
-          <p>Detour queries the actual download link and its content type, the same way Firefox does. Then it offers only apps that can really handle that file and leaves known browsers out. So a <code>.zip</code> does not offer a browser, and a video link offers the media apps that claim that type.</p>
-          <p>The picker is built for the download managers people use most: <strong>1DM</strong>, <strong>ADM</strong>, <strong>AB DM</strong> and <strong>FDM</strong>. Other installed download managers that accept the file can also show up, because the list is built from what your phone reports, not from a fixed list.</p>
-
-          <h2>The handoff</h2>
-          <p>Tap <strong>Download</strong> in the sheet and a second sheet opens with the detected download managers. Pick one, then choose “Just once” or “Always”. Detour passes the link to that app and the download starts there.</p>
-          <p>You can also set a preferred download manager in the Downloader settings. In that mode, Detour hands downloads straight to your chosen app. The two-stage picker can be turned off there too, if you prefer the direct handoff.</p>
-          <p>By default, the sheet closes after the download starts. This keeps the handoff to two taps: one on Download, one on the app.</p>
-
-          <h2>Settings you control</h2>
-          <ul>
-            <li><strong>Downloader on or off.</strong> The main toggle turns download detection on or off. The other downloader options are greyed out while it is off.</li>
-            <li><strong>Preferred download manager.</strong> Pick the app that receives downloads directly.</li>
-            <li><strong>Two-stage picker.</strong> Keep the sheet that lets you pick a downloader for each file, or turn it off.</li>
-            <li><strong>Close sheet after starting download.</strong> On by default. Turn it off if you want to stay in Detour after the handoff.</li>
-          </ul>
-
-          <h2>Limits to know</h2>
-          <ul>
-            <li><strong>The server must answer.</strong> If a host blocks <code>HEAD</code> requests or is very slow, the header check may not finish in its 2 second budget. The extension check still works when the link has one.</li>
-            <li><strong>Some links are pages, not files.</strong> A link to a page that starts a download with a button is a normal web page. Detour cannot know it is a download before the page loads.</li>
-            <li><strong>Logged-in downloads.</strong> A file that needs your session cookie can be refused when Detour checks it. Your download manager may still be able to fetch it after the handoff.</li>
-            <li><strong>The download manager must be installed.</strong> Detour only offers apps your phone reports as able to open the file.</li>
-          </ul>
-
-          <div class="article-note">
-            <b>Newer builds:</b> The latest <a href="/#downloads">Beta</a> build also includes link editing with an undo capsule and the faster sheet, which shows the app list first and fills in the download check in the background.
+  <main id="main">
+    <!-- ══════════════ GUIDE HERO ══════════════ -->
+    <section class="guide-hero" data-hero-root>
+      <div class="container guide-hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow" data-hero-copy><span class="ms" aria-hidden="true">download</span>Guide</span>
+          <h1 class="display guide-title" data-hero-title>Send download links to 1DM, ADM or FDM</h1>
+          <p class="lead" data-hero-copy>A file link is still a web link. Detour checks whether the link is a download, then hands it to the download manager you choose.</p>
+          <div class="hero-cta">
+            <span class="magnetic" data-magnetic="0.2" data-hero-cta data-cursor-label="Download">
+              <a href="#downloads" class="btn btn--primary btn--glow">
+                <span class="ms" aria-hidden="true">download</span>Download Detour
+              </a>
+            </span>
+            <span class="magnetic" data-magnetic="0.2" data-hero-cta>
+              <a href="#how-detour" class="btn btn--tonal">
+                <span class="ms" aria-hidden="true">play_circle</span>How Detour spots a download
+              </a>
+            </span>
           </div>
+        </div>
 
-          <div class="article-cta">
-            <p><b>Try it on your next download.</b>Get a signed APK from GitHub, or install through Obtainium to stay up to date.</p>
-            <a class="btn btn--primary" href="/#downloads"><span class="ms" aria-hidden="true">download</span>Download Detour</a>
-            <a class="btn btn--tonal" href="https://github.com/Shariqtechie/Detour" target="_blank" rel="noopener noreferrer"><span class="ms" aria-hidden="true">code</span>View source on GitHub</a>
-          </div>
-        </article>
-
-        <aside class="page-aside" aria-label="More about Detour">
-          <div class="aside-card">
-            <h2>Detour in one line</h2>
-            <p>An open-source Android link chooser and domain router. A maintained fork of LinkSheet.</p>
-            <a class="btn btn--primary btn--sm" href="/#downloads"><span class="ms" aria-hidden="true">download</span>Download APK</a>
-          </div>
-          <nav class="aside-links" aria-label="More guides">
-            <h2>Guides</h2>
-            <a href="/choose-app-to-open-links-android"><span class="ms" aria-hidden="true">link</span>Choose which app opens a link</a>
-            <a href="/detour-vs-linksheet"><span class="ms" aria-hidden="true">layers</span>Detour vs LinkSheet</a>
-            <a href="/#features"><span class="ms" aria-hidden="true">widgets</span>All features</a>
-          </nav>
-        </aside>
+        <div class="guide-art" data-mouse-parallax aria-hidden="true">
+          <div class="stage-glow"></div>
+          <div class="stage-shape stage-shape--1" data-hero-shape data-mouse-depth="0.025"></div>
+          <div class="stage-shape stage-shape--2" data-hero-shape data-mouse-depth="0.05"></div>
+          <div class="stage-shape stage-shape--3" data-hero-shape data-mouse-depth="0.07"></div>
+          <div class="stage-orbit" data-hero-shape data-mouse-depth="0.015"></div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- ══════════════ WHY THEY LAND IN THE BROWSER ══════════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow" data-reveal="fade-up"><span class="ms" aria-hidden="true">public</span>The problem</span>
+            <h2 class="h2" data-motion-text="words">Why download links land in the browser</h2>
+          </div>
+        </div>
+
+        <div class="bento" data-reveal-group>
+          <article class="card s7 tone-primary" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">01</span>
+            <div class="shape-ico"><span class="ms" aria-hidden="true">link</span></div>
+            <div>
+              <h3>A file link is still a web link</h3>
+              <p>When an app shares a link such as <code>https://example.com/project-assets.zip</code>, Android treats it as a normal web link. Browsers claim web links, so the chooser shows browsers. Your download manager may handle <code>http</code> and <code>https</code> too, but it often sits at the end of the list or is hidden behind “Open with”.</p>
+            </div>
+          </article>
+
+          <article class="card s5 tone-cyan" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">02</span>
+            <div class="shape-ico"><span class="ms" aria-hidden="true">alt_route</span></div>
+            <div>
+              <h3>Hidden behind a redirect</h3>
+              <p>Some sites also hide the file behind a redirect or a page that only sends the real file later. The file extension is not always in the link. That is why a check of the link alone is not enough.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ HOW DETOUR SPOTS A DOWNLOAD ══════════════ -->
+    <section id="how-detour" class="section section--how">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow" data-reveal="fade-up"><span class="ms" aria-hidden="true">download_for_offline</span>Detection</span>
+            <h2 class="h2" data-motion-text="words">How Detour spots a download</h2>
+          </div>
+          <p class="lead" data-reveal="fade-up">Detour uses two checks, in this order:</p>
+        </div>
+
+        <div class="bento" data-reveal-group>
+          <article class="card s6" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">03</span>
+            <div class="shape-ico shape-ico--violet"><span class="ms" aria-hidden="true">description</span></div>
+            <div>
+              <h3>File extension</h3>
+              <p>If the link ends in a known file extension, Detour knows it is a download right away. This is instant and needs no network request.</p>
+            </div>
+          </article>
+
+          <article class="card s6" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">04</span>
+            <div class="shape-ico shape-ico--cyan"><span class="ms" aria-hidden="true">download_for_offline</span></div>
+            <div>
+              <h3>Header check</h3>
+              <p>If the extension does not say, and the downloader feature is on, Detour asks the server with a <code>HEAD</code> request or a ranged <code>GET</code>. It has a 2 second budget. The reply shows the file type and whether the server marks the link as an attachment.</p>
+            </div>
+          </article>
+
+          <article class="card s6 tone-amber" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">05</span>
+            <div class="shape-ico"><span class="ms" aria-hidden="true">autorenew</span></div>
+            <div>
+              <h3>While the check runs</h3>
+              <p>When the download check is still running, the Download button in the sheet shows a spinner. When an answer is ready, the button appears.</p>
+            </div>
+          </article>
+
+          <article class="card s6" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">06</span>
+            <div class="shape-ico shape-ico--blue"><span class="ms" aria-hidden="true">history</span></div>
+            <div>
+              <h3>Remembered for five minutes</h3>
+              <p>The answer for a link is remembered for five minutes, so opening the same link again does not ask the server twice. A failed check is tried again later.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ WHICH APPS CAN TAKE THE FILE ══════════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow" data-reveal="fade-up"><span class="ms" aria-hidden="true">apps</span>The picker</span>
+            <h2 class="h2" data-motion-text="words">Which apps can take the file</h2>
+          </div>
+        </div>
+
+        <div class="bento" data-reveal-group>
+          <article class="card s7" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">07</span>
+            <div class="shape-ico shape-ico--cyan"><span class="ms" aria-hidden="true">apps</span></div>
+            <div>
+              <h3>Only apps that can take the file</h3>
+              <p>Detour queries the actual download link and its content type, the same way Firefox does. Then it offers only apps that can really handle that file and leaves known browsers out. So a <code>.zip</code> does not offer a browser, and a video link offers the media apps that claim that type.</p>
+            </div>
+          </article>
+
+          <article class="card s5 tone-indigo" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">08</span>
+            <div class="shape-ico"><span class="ms" aria-hidden="true">download</span></div>
+            <div>
+              <h3>Built from your phone</h3>
+              <p>The picker is built for the download managers people use most: <strong>1DM</strong>, <strong>ADM</strong>, <strong>AB DM</strong> and <strong>FDM</strong>. Other installed download managers that accept the file can also show up, because the list is built from what your phone reports, not from a fixed list.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ THE HANDOFF ══════════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow" data-reveal="fade-up"><span class="ms" aria-hidden="true">bolt</span>The handoff</span>
+            <h2 class="h2" data-motion-text="words">The handoff</h2>
+          </div>
+        </div>
+
+        <div class="flow" data-reveal-group>
+          <article class="flow-card" data-reveal-item data-spotlight>
+            <span class="flow-step" aria-hidden="true">01</span>
+            <span class="flow-prio flow-prio--violet">Tap</span>
+            <h3>Tap Download in the sheet</h3>
+            <p>Tap <strong>Download</strong> in the sheet and a second sheet opens with the detected download managers. Pick one, then choose “Just once” or “Always”. Detour passes the link to that app and the download starts there.</p>
+            <div class="flow-mock"><span class="ms" aria-hidden="true">download</span><b>Download with</b><span class="flow-ok">1DM · ADM · FDM</span></div>
+          </article>
+
+          <article class="flow-card" data-reveal-item data-spotlight>
+            <span class="flow-step" aria-hidden="true">02</span>
+            <span class="flow-prio flow-prio--cyan">Prefer one app</span>
+            <h3>Set a preferred download manager</h3>
+            <p>You can also set a preferred download manager in the Downloader settings. In that mode, Detour hands downloads straight to your chosen app. The two-stage picker can be turned off there too, if you prefer the direct handoff.</p>
+            <div class="flow-mock"><span class="ms" aria-hidden="true">bolt</span><b>Preferred manager</b><span class="flow-ok flow-ok--cyan">Direct</span></div>
+          </article>
+
+          <article class="flow-card" data-reveal-item data-spotlight>
+            <span class="flow-step" aria-hidden="true">03</span>
+            <span class="flow-prio flow-prio--amber">Two taps</span>
+            <h3>The sheet closes</h3>
+            <p>By default, the sheet closes after the download starts. This keeps the handoff to two taps: one on Download, one on the app.</p>
+            <div class="flow-mock"><span class="ms" aria-hidden="true">touch_app</span><b>Download → app</b><span class="flow-ok flow-ok--amber">Done</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ SETTINGS YOU CONTROL ══════════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow" data-reveal="fade-up"><span class="ms" aria-hidden="true">widgets</span>Settings</span>
+            <h2 class="h2" data-motion-text="words">Settings you control</h2>
+          </div>
+        </div>
+
+        <div class="bento" data-reveal-group>
+          <article class="card s6" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">09</span>
+            <div class="shape-ico shape-ico--violet"><span class="ms" aria-hidden="true">bolt</span></div>
+            <div>
+              <h3>Downloader on or off.</h3>
+              <p>The main toggle turns download detection on or off. The other downloader options are greyed out while it is off.</p>
+            </div>
+          </article>
+
+          <article class="card s6" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">10</span>
+            <div class="shape-ico shape-ico--cyan"><span class="ms" aria-hidden="true">star</span></div>
+            <div>
+              <h3>Preferred download manager.</h3>
+              <p>Pick the app that receives downloads directly.</p>
+            </div>
+          </article>
+
+          <article class="card s6" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">11</span>
+            <div class="shape-ico shape-ico--blue"><span class="ms" aria-hidden="true">layers</span></div>
+            <div>
+              <h3>Two-stage picker.</h3>
+              <p>Keep the sheet that lets you pick a downloader for each file, or turn it off.</p>
+            </div>
+          </article>
+
+          <article class="card s6" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">12</span>
+            <div class="shape-ico"><span class="ms" aria-hidden="true">check_circle</span></div>
+            <div>
+              <h3>Close sheet after starting download.</h3>
+              <p>On by default. Turn it off if you want to stay in Detour after the handoff.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ LIMITS TO KNOW ══════════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow" data-reveal="fade-up"><span class="ms" aria-hidden="true">visibility_off</span>Limits</span>
+            <h2 class="h2" data-motion-text="words">Limits to know</h2>
+          </div>
+        </div>
+
+        <div class="bento" data-reveal-group>
+          <article class="card s6 tone-amber" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">13</span>
+            <div class="shape-ico"><span class="ms" aria-hidden="true">public</span></div>
+            <div>
+              <h3>The server must answer.</h3>
+              <p>If a host blocks <code>HEAD</code> requests or is very slow, the header check may not finish in its 2 second budget. The extension check still works when the link has one.</p>
+            </div>
+          </article>
+
+          <article class="card s6" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">14</span>
+            <div class="shape-ico shape-ico--cyan"><span class="ms" aria-hidden="true">description</span></div>
+            <div>
+              <h3>Some links are pages, not files.</h3>
+              <p>A link to a page that starts a download with a button is a normal web page. Detour cannot know it is a download before the page loads.</p>
+            </div>
+          </article>
+
+          <article class="card s6" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">15</span>
+            <div class="shape-ico shape-ico--violet"><span class="ms" aria-hidden="true">lock</span></div>
+            <div>
+              <h3>Logged-in downloads.</h3>
+              <p>A file that needs your session cookie can be refused when Detour checks it. Your download manager may still be able to fetch it after the handoff.</p>
+            </div>
+          </article>
+
+          <article class="card s6" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">16</span>
+            <div class="shape-ico shape-ico--blue"><span class="ms" aria-hidden="true">android</span></div>
+            <div>
+              <h3>The download manager must be installed.</h3>
+              <p>Detour only offers apps your phone reports as able to open the file.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="how-note" data-reveal="fade-up" style="margin-top:14px">
+          <div class="how-note-copy">
+            <span class="tag tag--amber">Beta</span>
+            <p><b>Newer builds:</b> The latest <a href="#downloads">Beta</a> build also includes link editing with an undo capsule and the faster sheet, which shows the app list first and fills in the download check in the background.</p>
+          </div>
+        </div>
+
+        <div class="how-note" data-reveal="fade-up" style="margin-top:14px">
+          <div class="how-note-copy">
+            <span class="tag tag--amber">Try it</span>
+            <p><b>Try it on your next download.</b> Get a signed APK from GitHub, or install through Obtainium to stay up to date.</p>
+          </div>
+          <a href="https://github.com/Shariqtechie/Detour" target="_blank" rel="noopener noreferrer" class="link-btn"><span class="ms" aria-hidden="true">code</span>Source on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ DOWNLOADS ══════════════ -->
+    <section id="downloads" class="section section--downloads">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow" data-reveal="fade-up"><span class="ms" aria-hidden="true">download</span>Download</span>
+            <h2 class="h2" data-motion-text="words">Download Detour for Android</h2>
+          </div>
+          <p class="lead" data-reveal="fade-up">Signed release APKs straight from GitHub. Installs next to LinkSheet — it never replaces it.</p>
+        </div>
+
+        <div class="dl-grid dl-grid--single" data-reveal-group>
+          <article class="dl-card dl-card--android" data-reveal-item data-spotlight>
+            <div class="dl-head">
+              <div class="shape-ico shape-ico--grad"><span class="ms" aria-hidden="true">android</span></div>
+              <div>
+                <h3>Android</h3>
+                <p class="dl-sub">Pick a channel and the build for your phone.</p>
+              </div>
+            </div>
+
+            <div class="dl-row">
+              <div class="seg" role="tablist" aria-label="Release channel">
+                <button type="button" role="tab" class="seg-btn is-active" aria-selected="true" data-channel="stable">Stable</button>
+                <button type="button" role="tab" class="seg-btn" aria-selected="false" data-channel="beta">Beta</button>
+              </div>
+              <span class="version-chip" id="dl-version">See latest release on GitHub</span>
+            </div>
+
+            <div class="dl-actions">
+              <button type="button" class="link-btn" id="changelog-btn"><span class="ms" aria-hidden="true">list_alt</span>View changes</button>
+              <button type="button" class="link-btn" id="versions-btn"><span class="ms" aria-hidden="true">history</span>Previous versions</button>
+              <a class="link-btn" href="https://github.com/Shariqtechie/Detour/releases" target="_blank" rel="noopener noreferrer"><span class="ms" aria-hidden="true">open_in_new</span>All releases</a>
+            </div>
+
+            <div class="dl-highlight">
+              <span class="ms" aria-hidden="true">auto_awesome</span>
+              <p><b id="dl-highlight-title">Latest:</b> <span id="dl-highlight-text">see the release notes on GitHub.</span></p>
+            </div>
+
+            <div class="dl-foot">
+              <div class="split" id="split">
+                <a class="split-main" id="dl-main" href="https://github.com/Shariqtechie/Detour/releases/latest" data-cursor-label="Download">
+                  <span class="ms" aria-hidden="true">download</span>
+                  <span class="split-text"><b>Download APK</b><small id="dl-arch-label">arm64-v8a · most phones</small></span>
+                </a>
+                <span class="split-divider" aria-hidden="true"></span>
+                <button type="button" class="split-toggle" id="split-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="split-menu" aria-label="Choose APK build">
+                  <span class="ms" aria-hidden="true">expand_more</span>
+                </button>
+                <ul class="split-menu" id="split-menu" role="menu" aria-label="APK builds" hidden>
+                  <li role="none"><button type="button" role="menuitem" class="split-item is-selected" data-arch="arm64-v8a"><span><b>arm64-v8a</b><small>Most modern phones</small></span><span class="ms" aria-hidden="true">check</span></button></li>
+                  <li role="none"><button type="button" role="menuitem" class="split-item" data-arch="armeabi-v7a"><span><b>armeabi-v7a</b><small>Old 32-bit phones</small></span><span class="ms" aria-hidden="true">check</span></button></li>
+                  <li role="none"><button type="button" role="menuitem" class="split-item" data-arch="x86_64"><span><b>x86_64</b><small>Emulators &amp; Chromebooks</small></span><span class="ms" aria-hidden="true">check</span></button></li>
+                  <li role="none"><button type="button" role="menuitem" class="split-item" data-arch="x86"><span><b>x86</b><small>Old x86 emulators</small></span><span class="ms" aria-hidden="true">check</span></button></li>
+                  <li role="none"><button type="button" role="menuitem" class="split-item" data-arch="universal"><span><b>universal</b><small>Works everywhere · larger file</small></span><span class="ms" aria-hidden="true">check</span></button></li>
+                </ul>
+              </div>
+              <p class="dl-note" id="dl-note">Signed APK · SHA-256 listed in release notes</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <!-- ══════════════ FOOTER ══════════════ -->
   <footer class="footer">
     <div class="container">
       <div class="footer-top">
         <div>
-          <a href="/" class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="32" height="32"><rect width="64" height="64" rx="19" fill="url(#brand-g)"/><path d="M32 46V35.2C32 31 23 30 23 24.5" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M32 35.2C32 31 41 30 41 24.5" fill="none" stroke="#FFD84D" stroke-width="4.2" stroke-linecap="round"/><path d="M23 16.5l-5 7h10z" fill="#fff"/><path d="M41 16.5l-5 7h10z" fill="#FFD84D"/><circle cx="32" cy="46" r="3.2" fill="#fff"/></svg></span>Detour</a>
+          <a href="#top" class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="32" height="32"><rect width="64" height="64" rx="19" fill="url(#brand-g)"/><path d="M32 46V35.2C32 31 23 30 23 24.5" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M32 35.2C32 31 41 30 41 24.5" fill="none" stroke="#FFD84D" stroke-width="4.2" stroke-linecap="round"/><path d="M23 16.5l-5 7h10z" fill="#fff"/><path d="M41 16.5l-5 7h10z" fill="#FFD84D"/><circle cx="32" cy="46" r="3.2" fill="#fff"/></svg></span>Detour</a>
           <p class="footer-tag">Your links. Your choice.</p>
         </div>
         <div class="footer-chips">
@@ -211,6 +515,8 @@
           <a href="https://github.com/Shariqtechie/Detour" target="_blank" rel="noopener noreferrer" class="footer-chip"><span class="ms" aria-hidden="true">terminal</span>Source code</a>
           <a href="https://github.com/Shariqtechie/Detour/releases" target="_blank" rel="noopener noreferrer" class="footer-chip"><span class="ms" aria-hidden="true">new_releases</span>Releases</a>
           <a href="https://github.com/Shariqtechie/Detour/issues" target="_blank" rel="noopener noreferrer" class="footer-chip"><span class="ms" aria-hidden="true">bug_report</span>Issues</a>
+          <a href="https://github.com/Shariqtechie/Detour/blob/master/PRIVACY.md" target="_blank" rel="noopener noreferrer" class="footer-chip"><span class="ms" aria-hidden="true">policy</span>Privacy</a>
+          <a href="https://github.com/Shariqtechie/Detour/blob/master/LICENSE" target="_blank" rel="noopener noreferrer" class="footer-chip"><span class="ms" aria-hidden="true">description</span>License</a>
         </div>
       </div>
       <div class="footer-more">
@@ -224,12 +530,60 @@
           <a href="/#features">Features</a>
           <a href="/#screenshots">Interface</a>
           <a href="/#downloads">Download</a>
-          <a href="/">Home</a>
+          <a href="#top">Back to top</a>
         </span>
       </div>
     </div>
+    <span class="footer-wordmark" aria-hidden="true" data-parallax-layer data-parallax-speed="-0.035">Detour</span>
   </footer>
 
+  <!-- ══════════════ DIALOGS ══════════════ -->
+  <dialog id="changelog-dialog" class="glass-dialog glass-dialog--large">
+    <div class="dialog-head">
+      <div>
+        <span class="dialog-kicker" id="changelog-kicker">Release notes</span>
+        <h3 id="changelog-title">Changelog</h3>
+      </div>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close"><span class="ms" aria-hidden="true">close</span></button>
+    </div>
+    <div id="changelog-content" class="dialog-body dialog-body--scroll markdown"></div>
+    <div class="dialog-foot">
+      <a id="changelog-link" class="btn btn--tonal btn--sm" href="https://github.com/Shariqtechie/Detour/releases" target="_blank" rel="noopener noreferrer"><span class="ms" aria-hidden="true">open_in_new</span>Open on GitHub</a>
+      <button type="button" class="btn btn--primary btn--sm" data-close-dialog>Got it</button>
+    </div>
+  </dialog>
+
+  <dialog id="versions-dialog" class="glass-dialog glass-dialog--large">
+    <div class="dialog-head">
+      <div>
+        <span class="dialog-kicker" id="versions-kicker">Previous versions</span>
+        <h3>Previous versions</h3>
+      </div>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close"><span class="ms" aria-hidden="true">close</span></button>
+    </div>
+    <div id="versions-list" class="dialog-body dialog-body--scroll"></div>
+  </dialog>
+
+  <!-- ══════════════ FAB ══════════════ -->
+  <div class="fab" id="fab" data-open="false">
+    <div class="fab-items" role="menu" aria-label="Quick actions">
+      <a href="#downloads" class="fab-item" role="menuitem"><span class="fab-label">Download</span><span class="fab-icon"><span class="ms" aria-hidden="true">download</span></span></a>
+      <a href="https://github.com/Shariqtechie/Detour" target="_blank" rel="noopener noreferrer" class="fab-item" role="menuitem"><span class="fab-label">GitHub</span><span class="fab-icon"><span class="ms" aria-hidden="true">code</span></span></a>
+      <a href="#top" class="fab-item" role="menuitem"><span class="fab-label">Top</span><span class="fab-icon"><span class="ms" aria-hidden="true">arrow_upward</span></span></a>
+    </div>
+    <button type="button" class="fab-main" id="fab-toggle" aria-label="Quick actions" aria-haspopup="menu" aria-expanded="false">
+      <span class="ms fab-icon-add" aria-hidden="true">add</span>
+      <span class="ms fab-icon-close" aria-hidden="true">close</span>
+    </button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Motion + site scripts (local copies, no CDN needed) -->
+  <script src="/assets/vendor/gsap.min.js" defer></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
   <script src="/js/main.js" defer></script>
+  <script src="/js/motion.js" defer></script>
 </body>
 </html>
