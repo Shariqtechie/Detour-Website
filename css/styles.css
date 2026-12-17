@@ -516,6 +516,8 @@ a { color: inherit; }
 /* ══════════════ MARQUEE ══════════════ */
 .marquee { overflow: hidden; padding-block: 22px; border-block: 1px solid var(--outline-var); background: color-mix(in srgb, var(--bg-soft) 72%, transparent); }
 .marquee-track { display: flex; width: max-content; will-change: transform; }
+@keyframes marquee-x { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+.marquee-track.is-css { animation: marquee-x 42s linear infinite; }
 .marquee-group { display: flex; align-items: center; flex: none; }
 .marquee-item { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; font-family: var(--font); font-size: clamp(1.45rem, 3.4vw, 2.6rem); font-weight: 740; font-variation-settings: "wdth" 118, "wght" 740, "opsz" 72; letter-spacing: -.035em; color: var(--on); white-space: nowrap; line-height: 1.1; }
 .marquee-item:nth-child(even) { color: transparent; -webkit-text-stroke: 1.4px var(--outline); }
@@ -965,7 +967,7 @@ html.has-motion [data-hero-float] { visibility: hidden; }
 /* ══════════════ Reduced motion ══════════════ */
 @media (prefers-reduced-motion: reduce) {
   .aurora-blob, .pulse-dot, .float-card, .scroll-hint i, .skeleton { animation: none !important; }
-  .marquee-track { transform: none !important; }
+  .marquee-track { transform: none !important; animation: none !important; }
   .btn, .card, .flow-card, .shot-preview, .stat { transition-duration: .01ms !important; }
   html { scroll-behavior: auto; }
 }

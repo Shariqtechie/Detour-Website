@@ -355,10 +355,31 @@
     gsap.utils.toArray('[data-marquee]').forEach((root) => {
       const track = $('.marquee-track', root);
       if (!track) return;
+
+      // Touch devices: run the strip on the compositor with a plain CSS
+      // animation. No per-frame JS and no scroll boost, so scrolling stays smooth.
+      if (isTouch) {
+        track.classList.add('is-css');
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              track.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+            });
+          }, { rootMargin: '80px' });
+          io.observe(root);
+        }
+        return;
+      }
+
       const tween = gsap.to(track, { xPercent: -50, ease: 'none', duration: 42, repeat: -1 });
       let boost = 1;
       if (lenis) lenis.on('scroll', ({ velocity }) => { boost = Math.min(6, 1 + Math.abs(velocity) * 0.3); });
       gsap.ticker.add(() => {
+        if (boost <= 1.002) {
+          if (tween.timeScale() !== 1) tween.timeScale(1);
+          boost = 1;
+          return;
+        }
         boost += (1 - boost) * 0.055;
         tween.timeScale(boost);
       });
