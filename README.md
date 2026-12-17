@@ -3,10 +3,11 @@
 The official website for **Detour**, Android's smart link chooser and domain router.
 Detour is a free, open-source fork of [LinkSheet](https://github.com/LinkSheet/LinkSheet).
 
+[![Live site](https://img.shields.io/badge/live-detourapp.pages.dev-5A4CF5)](https://detourapp.pages.dev/)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-3D8AEC)](LICENSE)
 [![App repo](https://img.shields.io/badge/app-Shariqtechie%2FDetour-20C6E3)](https://github.com/Shariqtechie/Detour)
 
-- **Live site:** hosted on Cloudflare Pages, auto-deployed from `main`
+- **Live site:** https://detourapp.pages.dev/ (Cloudflare Pages, auto-deployed from `main`)
 - **App source:** https://github.com/Shariqtechie/Detour
 - **Releases:** https://github.com/Shariqtechie/Detour/releases
 

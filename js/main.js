@@ -425,8 +425,8 @@
   function renderVersionsList() {
     const list = $('#versions-list');
     if (!list) return;
-    // Show the other channel: stable builds while Beta is picked, beta builds while Stable is picked.
-    const showBeta = state.channel !== 'beta';
+    // Show the builds of the picked channel: stable builds on Stable, beta builds on Beta.
+    const showBeta = state.channel === 'beta';
     const items = state.releases
       .filter((r) => Boolean(r.prerelease) === showBeta)
       .sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0));
