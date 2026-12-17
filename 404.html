@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found · Detour</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#070A18">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var pref = 'system';
+      try {
+        var saved = localStorage.getItem('detour-theme');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') pref = saved;
+      } catch (e) {}
+      var systemLight = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+      var light = pref === 'light' || (pref === 'system' && systemLight);
+      d.classList.toggle('light-mode', light);
+      d.setAttribute('data-theme-pref', pref);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', light ? '#F3F4FD' : '#070A18');
+    })();
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .nf { position: relative; z-index: 1; min-height: 100svh; display: flex; flex-direction: column; }
+    .nf-head { padding: 18px 0; }
+    .nf-head .brand { margin-right: 0; }
+    .nf-main { flex: 1; display: grid; place-content: center; text-align: center; padding-block: 60px; }
+    .nf-code { font: 800 clamp(4rem, 18vw, 9rem)/.9 var(--font); font-variation-settings: "wdth" 112, "wght" 840, "opsz" 144; letter-spacing: -.05em; }
+    .nf h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 780; letter-spacing: -.03em; margin-top: 10px; }
+    .nf p { margin: 14px auto 26px; max-width: 46ch; color: var(--on-var); }
+    .nf-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; }
+    .nf-foot { padding: 22px 0 30px; text-align: center; font-size: 12px; color: var(--on-var); }
+  </style>
+</head>
+<body class="site-body">
+  <div class="aurora" aria-hidden="true">
+    <i class="aurora-blob aurora-blob--1"></i>
+    <i class="aurora-blob aurora-blob--2"></i>
+    <i class="aurora-blob aurora-blob--3"></i>
+  </div>
+
+  <div class="nf">
+    <header class="nf-head">
+      <div class="container">
+        <a href="/" class="brand" aria-label="Detour home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="34" height="34">
+              <defs>
+                <linearGradient id="nf-g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#5A4CF5"/><stop offset=".52" stop-color="#3D8AEC"/><stop offset="1" stop-color="#20C6E3"/>
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="19" fill="url(#nf-g)"/>
+              <path d="M32 46V35.2C32 31 23 30 23 24.5" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M32 35.2C32 31 41 30 41 24.5" fill="none" stroke="#FFD84D" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M23 16.5l-5 7h10z" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M41 16.5l-5 7h10z" fill="#FFD84D" stroke="#FFD84D" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="32" cy="46" r="3.2" fill="#fff"/>
+            </svg>
+          </span>
+          <span>Detour</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="nf-main">
+      <div class="container">
+        <p class="nf-code grad-text" aria-hidden="true">404</p>
+        <h1>This link went to a dead end</h1>
+        <p>The page you asked for does not exist. It may have moved, or the address has a typo.</p>
+        <div class="nf-cta">
+          <a class="btn btn--primary" href="/"><span class="ms" aria-hidden="true">home</span>Go to the home page</a>
+          <a class="btn btn--tonal" href="https://github.com/Shariqtechie/Detour" target="_blank" rel="noopener noreferrer"><span class="ms" aria-hidden="true">code</span>Detour on GitHub</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="nf-foot">
+      <div class="container">Detour · Open source Android link chooser</div>
+    </footer>
+  </div>
+</body>
+</html>
