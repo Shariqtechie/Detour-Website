@@ -143,6 +143,7 @@
           duration: isChars ? 0.95 : 0.9,
           ease: 'power4.out',
           stagger: isChars ? 0.04 : isLines ? 0.11 : 0.055,
+          clearProps: 'transform,opacity,visibility,filter,willChange',
           scrollTrigger: { trigger: el, start: 'top 86%', once: true }
         }
       );
@@ -226,7 +227,7 @@
         gsap.set(title, { autoAlpha: 1 });
         tl.fromTo(words,
           { yPercent: 118, autoAlpha: 0 },
-          { yPercent: 0, autoAlpha: 1, duration: 1.05, stagger: 0.06 }, 0.32);
+          { yPercent: 0, autoAlpha: 1, duration: 1.05, stagger: 0.06, clearProps: 'transform,opacity,visibility,filter,willChange' }, 0.32);
       }
 
       tl.fromTo('[data-hero-copy]',
@@ -252,7 +253,9 @@
     const tl = gsap.timeline({
       scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 1.1 }
     });
-    if (h1) tl.to(h1, { yPercent: -7, opacity: 0.3, ease: 'none' }, 0);
+    // Drift the title only. Do not touch its opacity, so it can never fade out
+    // or stay stuck hidden after fast back-and-forth scrolling on phones.
+    if (h1) tl.to(h1, { yPercent: -7, ease: 'none' }, 0);
     if (stage) tl.to(stage, { scale: 0.93, rotate: 1.4, ease: 'none' }, 0);
   }
 

@@ -425,7 +425,17 @@
   function renderVersionsList() {
     const list = $('#versions-list');
     if (!list) return;
-    const items = state.releases.slice().sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0));
+    // Show the other channel: stable builds while Beta is picked, beta builds while Stable is picked.
+    const showBeta = state.channel !== 'beta';
+    const items = state.releases
+      .filter((r) => Boolean(r.prerelease) === showBeta)
+      .sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0));
+    const kicker = $('#versions-kicker');
+    if (kicker) kicker.textContent = showBeta ? 'Beta builds' : 'Stable builds';
+    if (!items.length) {
+      list.innerHTML = '<p class="dl-note">No ' + (showBeta ? 'beta' : 'stable') + ' builds yet. Switch the channel to see the other builds.</p>';
+      return;
+    }
     list.innerHTML = items.map((r) => {
       const tag = esc(r.tag_name);
       const name = esc(r.name || r.tag_name);

@@ -772,6 +772,7 @@ a.person:hover .person-go { transform: translate(2px, -2px); opacity: 1; }
 .split-toggle { width: 42px; border: 0; border-radius: 0 999px 999px 0; background: transparent; color: inherit; display: grid; place-items: center; cursor: pointer; transition: background-color .2s; }
 .split-toggle:hover { background: rgba(255, 255, 255, .1); }
 .split-toggle .ms { transition: transform .35s var(--spring); }
+.split.is-open { z-index: 60; }
 .split.is-open .split-toggle .ms { transform: rotate(180deg); }
 .split-menu { position: absolute; z-index: 40; top: calc(100% + 10px); left: 0; right: auto; width: min(300px, 86vw); margin: 0; padding: 6px; list-style: none; border-radius: 22px; background: var(--surface-2); border: 1px solid var(--outline); box-shadow: var(--shadow); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
 .split-menu[hidden] { display: none; }
@@ -895,7 +896,7 @@ dialog.glass-dialog::backdrop { background: rgba(4, 6, 18, .68); backdrop-filter
 
 /* ══════════════ Motion initial states ══════════════ */
 .motion-word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
-.motion-word { display: inline-block; will-change: transform, opacity, filter; }
+.motion-word { display: inline-block; }
 html.has-motion [data-motion-text],
 html.has-motion [data-reveal],
 html.has-motion [data-reveal-item],

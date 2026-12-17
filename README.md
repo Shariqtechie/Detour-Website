@@ -3,11 +3,10 @@
 The official website for **Detour**, Android's smart link chooser and domain router.
 Detour is a free, open-source fork of [LinkSheet](https://github.com/LinkSheet/LinkSheet).
 
-[![Live site](https://img.shields.io/badge/live-shariqtechie.github.io%2FDetour--Website-5A4CF5)](https://shariqtechie.github.io/Detour-Website/)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-3D8AEC)](LICENSE)
 [![App repo](https://img.shields.io/badge/app-Shariqtechie%2FDetour-20C6E3)](https://github.com/Shariqtechie/Detour)
 
-- **Live site:** https://shariqtechie.github.io/Detour-Website/
+- **Live site:** hosted on Cloudflare Pages, auto-deployed from `main`
 - **App source:** https://github.com/Shariqtechie/Detour
 - **Releases:** https://github.com/Shariqtechie/Detour/releases
 
@@ -38,7 +37,7 @@ This repo holds the static marketing site for Detour: one HTML page that present
 | Markdown | [marked](https://github.com/markedjs/marked) 12.0.2 | Vendored, used for release notes |
 | Sanitizer | [DOMPurify](https://github.com/cure53/DOMPurify) 3.1.6 | Vendored, used for release notes |
 | Fonts | Google Fonts | Roboto Flex and Material Symbols |
-| Hosting | GitHub Pages | Deploys from `main` |
+| Hosting | Cloudflare Pages | Auto-deploys on push to `main` |
 
 All vendor files are stored locally, so the site does not need a CDN.
 
@@ -57,7 +56,6 @@ Detour-Website/
 │   ├── img/                # App icon, maintainer avatar, seven screenshots
 │   └── vendor/             # GSAP, ScrollTrigger, Lenis, marked, DOMPurify
 ├── LICENSE                 # GNU General Public License v3.0
-├── .nojekyll               # Tells GitHub Pages to serve files as-is
 └── README.md
 ```
 
@@ -83,7 +81,7 @@ Any other static server works too, for example `npx serve .`.
 
 ## Deploy
 
-The site is published with GitHub Pages from the `main` branch root. Push to `main` and Pages rebuilds the live site in a minute or two. No workflow or action is needed.
+The site is published with Cloudflare Pages. Push to `main` and Cloudflare rebuilds the live site automatically. No workflow or action is needed.
 
 ## License
 
