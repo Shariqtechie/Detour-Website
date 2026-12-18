@@ -137,7 +137,7 @@
       const isLines = mode === 'lines';
       const isChars = mode === 'chars';
       gsap.fromTo(targets,
-        { yPercent: isLines ? 100 : 112, autoAlpha: 0, filter: isChars ? 'none' : 'blur(8px)' },
+        { yPercent: isLines ? 100 : 140, autoAlpha: 0, filter: isChars ? 'none' : 'blur(8px)' },
         {
           yPercent: 0, autoAlpha: 1, filter: 'blur(0px)',
           duration: isChars ? 0.95 : 0.9,
@@ -227,7 +227,7 @@
       // Only transform (and a soft blur for the copy) is animated.
       if (title) {
         tl.fromTo(words,
-          { yPercent: 118 },
+          { yPercent: 142 },
           { yPercent: 0, duration: 1.05, stagger: 0.06, clearProps: 'transform,willChange' }, 0.32);
       }
 
