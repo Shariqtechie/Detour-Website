@@ -36,7 +36,7 @@
         "description": "Learn how Android opens links, what Open by default can and cannot do, and how Detour lets you pick the app for every domain.",
         "inLanguage": "en",
         "datePublished": "2026-12-17",
-        "dateModified": "2026-12-18",
+        "dateModified": "2026-12-20",
         "author": { "@type": "Person", "name": "Shariqtechie", "url": "https://github.com/Shariqtechie" },
         "publisher": { "@type": "Person", "name": "Shariqtechie", "url": "https://github.com/Shariqtechie" },
         "mainEntityOfPage": { "@type": "WebPage", "@id": "https://detourapp.pages.dev/choose-app-to-open-links-android" },
@@ -171,7 +171,7 @@
           <span class="eyebrow" data-hero-copy><span class="ms" aria-hidden="true">link</span>Guide</span>
           <h1 class="display guide-title" data-hero-title>How to choose which app opens a link on Android</h1>
           <p class="lead" data-hero-copy>Android 12 and newer send links to apps without asking. Here is what the built-in settings can do, where they stop, and how Detour gives the choice back to you.</p>
-          <p class="guide-updated" data-hero-copy>Last updated: <time datetime="2026-12-18">December 18, 2026</time></p>
+          <p class="guide-updated" data-hero-copy>Last updated: <time datetime="2026-12-20">December 20, 2026</time></p>
           <div class="hero-cta">
             <span class="magnetic" data-magnetic="0.2" data-hero-cta data-cursor-label="Download">
               <a href="#downloads" class="btn btn--primary btn--glow">
@@ -334,7 +334,7 @@
             <span class="flow-step" aria-hidden="true">02</span>
             <span class="flow-prio flow-prio--cyan">Step 2 · Rules</span>
             <h3>A domain rule.</h3>
-            <p>A rule for <code>example.com</code> covers the domain and its subdomains. <code>*.example.com</code> covers subdomains only. A safe regex host rule is available in the <span class="tag tag--amber">Beta</span> build.</p>
+            <p>A rule for <code>example.com</code> covers the domain and its subdomains. <code>*.example.com</code> covers subdomains only. A safe regex host rule is part of the experimental routing rules: turn on “Enable new domain rules” in <strong>Settings → Advanced → Experiments</strong>.</p>
             <div class="flow-mock"><span class="ms" aria-hidden="true">alt_route</span><b>*.youtube.com</b><span class="flow-ok flow-ok--cyan">→ YouTube</span></div>
           </article>
 
@@ -353,7 +353,7 @@
             <div class="shape-ico shape-ico--cyan"><span class="ms" aria-hidden="true">apps</span></div>
             <div>
               <h3>More than browsers</h3>
-              <p>The sheet is not limited to browsers. It lists the apps that can really handle the link, and Common options include opening in a private tab, copying the link, or sharing it. You can also hide apps you never use; saved defaults stay in place.</p>
+              <p>The sheet is not limited to browsers. It lists only apps that can really handle the link, and apps that other apps are not allowed to launch are no longer listed. Common options include opening in a private tab, copying the link, or sharing it. You can also hide apps you never use; saved defaults stay in place.</p>
             </div>
           </article>
         </div>
@@ -392,7 +392,7 @@
             <div class="shape-ico shape-ico--cyan"><span class="ms" aria-hidden="true">android</span></div>
             <div>
               <h3>Install it</h3>
-              <p>Open the APK and install it. On Android versions that already allow it, Detour appears in the link chooser.</p>
+              <p>Open the APK and install it. On Android versions that already allow it, Detour appears in the link chooser. Detour shows only once in Android's chooser for a link, because its two overlapping link handlers are now one.</p>
             </div>
           </article>
 
@@ -410,7 +410,7 @@
             <div class="shape-ico shape-ico--blue"><span class="ms" aria-hidden="true">rule</span></div>
             <div>
               <h3>Add rules</h3>
-              <p>Add a few rules in Settings, then use the sheet for everything else.</p>
+              <p>Add a few rules in Settings → Links, then use the sheet for everything else.</p>
             </div>
           </article>
         </div>

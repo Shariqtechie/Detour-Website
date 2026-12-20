@@ -19,7 +19,7 @@ This repo holds the static marketing site for Detour: one main HTML page that pr
 
 - **Theme system.** Light, Dark, and System themes. The first visit follows the device theme, and the choice is saved in `localStorage` under `detour-theme`. All themes use Detour's violet, blue, cyan, and amber brand colors.
 - **Interactive phone preview.** A hero mockup with three switchable screens: the chooser bottom sheet, routing rules, and the download picker. The whole mockup changes colors with the theme.
-- **Feature grid.** Twelve cards cover domain rules, download manager picking, privacy, link cleaning, short-link redirects, and the **Beta** routing-rules card (safe regex host rules, named targets, source-app scoping, fallback browser, full-screen rule editor).
+- **Feature grid.** Thirteen cards cover domain rules, download manager picking, privacy, link cleaning, the Instagram share-link cleaner, link editing and undo, the in-app updater, and the **Experimental** routing-rules card (safe regex host rules, named targets, source-app scoping, fallback browser).
 - **Screenshot carousel.** Seven app screenshots with thumbnails, dots, swipe/drag, arrow keys, and a collapse button.
 - **Live download card.** Reads the newest stable and beta builds from the GitHub Releases API and offers a menu for all five APK builds.
 - **Changelog and previous versions.** Dialogs built from real release notes, rendered safely with marked and DOMPurify.

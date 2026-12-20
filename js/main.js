@@ -308,16 +308,15 @@
 
   /* ───────────── Releases + downloads ───────────── */
   const FALLBACK_STABLE = {
-    tag_name: 'v0.2.0',
-    name: 'Detour v0.2.0',
+    tag_name: 'v0.2.5',
+    name: 'Detour v0.2.5',
     prerelease: false,
-    published_at: '2026-12-09T09:19:10Z',
-    html_url: GITHUB + '/releases/tag/v0.2.0',
-    body: "## Detour v0.2.0\n\n**A link-handling bottom sheet for Android.** Independent fork of LinkSheet. Installs side by side with LinkSheet.\n\n### What's new\n- **Two-stage download picker:** tap Download and get a quick sheet with your download apps.\n- **Better app discovery:** finds download managers by checking the link's real content type.\n- **Chosen apps only:** tick the apps you want, and only those show up.\n- **Privacy:** logging is off by default and Debug settings has a **Delete all stored logs** action.\n- **Sheet fixes:** hide Detour from the browser chooser, search and try again on unparsable links, grid layout click fix.\n- **Open unruled links directly** option in Apps & Browsers.\n- **Signed release APKs**, one per CPU type, with clean file names.\n\n### Which APK?\n| File | For |\n|---|---|\n| `detour-arm64-v8a-v0.2.0.apk` | Almost every modern phone. Pick this one. |\n| `detour-armeabi-v7a-v0.2.0.apk` | Old 32-bit phones |\n| `detour-x86_64-v0.2.0.apk` | Emulators, Chromebooks |\n| `detour-x86-v0.2.0.apk` | Old x86 emulators |\n| `detour-universal-v0.2.0.apk` | Not sure? Works everywhere, bigger file |",
+    published_at: '2026-12-20T18:25:16Z',
+    html_url: GITHUB + '/releases/tag/v0.2.5',
+    body: "## [0.2.5] - 2026-12-20\n\n### Added\n- Link editing: tap the pencil or the URL in the sheet to edit the link in a popup. Works in portrait and landscape.\n- Undo for link changes: the \"Show undo button\" master switch and the undo controls for each feature are in Settings > Bottom sheet. Undo restores the original link.\n- Instagram share-link cleaner: off by default in ClearURLs settings. It resolves share links to their canonical post or reel.\n- In-app updater: stable and beta channels, background check, notifications, an update sheet, resumable downloads, and checksum and signature checks.\n- Beta builds are published as pre-releases. At most 3 beta builds are kept.\n- New setting: show or hide the \"Open with\" header in the bottom sheet.\n- New setting \"Close with one back gesture\": one back press closes the sheet at any height. Off by default, so back still shrinks the sheet first.\n- New setting: every action bar button can hide its label under Settings > Bottom sheet > Action bar > Button labels. Labels stay on by default, and screen readers still announce each button.\n- Routing rules (experimental): turn on \"Enable new domain rules\" in Settings > Advanced > Experiments to show the Domain rules screen.\n  - Per-host rules apply reliably even when a default browser is selected. A matching rule still opens its app directly.\n  - Rules have a kind, an optional source app, and optional named targets that several hosts can share. Existing rules are read as before.\n  - A fallback browser can be set for a rule whose app is gone or cannot open the link.\n  - A rule can match the host with a regex, for example `^(.+\\.)?example\\.com$`. Only patterns that are safe to match are accepted.\n  - Named targets can be added, renamed, re-pointed, and deleted from the rules screen. Every host that uses a target follows its current app.\n  - Rules can be scoped to the app that sent the link. Links from an unknown app match only unscoped rules.\n\n### Improved\n- The sheet shows the app list at once. The link preview and the Download button fill in the background.\n- The Download button shows a spinner while the download check runs, and shows up as soon as the check is done.\n- A download check for the same link is remembered for five minutes, so the server is not asked again. A failed check is tried again.\n- The \"Open unruled links directly\" setting now uses the fallback browser for links that no rule matches.\n- The ClearURLs settings page now separates \"Use ClearURLs\" and \"Clean Instagram share links\" with an Options header.\n- Downloader settings grey out when the main downloader toggle is off.\n- The \"ignore accidental taps\" experiment is now off by default.\n- The log is written to disk while the app runs, so it survives a crash or a restart. \"Disable log persistence\" in Settings > Privacy stops this.\n- The duplicate Downloader entry was removed from Bottom sheet > Action bar. The downloader now lives only in Settings > Links.\n\n### Fixed\n- On tablets, the bottom sheet no longer keeps its old height or stops responding to taps after its content grows, for example when the link preview or download check loads.\n- Taps on the sheet are no longer swallowed while it animates.\n- Apps that other apps are not allowed to launch are no longer listed. This removes the duplicate entry that crashed when tapped.\n- A crash when opening Settings > About.\n- Crash reports now keep the stack trace, so a shared log shows what actually went wrong.\n- Links opened from an in-app browser tab keep the calling app's extras when Detour hands them to a browser. Sign-in links like Samsung Account's are no longer stripped of their parameters.\n- Apps no longer show twice in the sheet for downloadable links.\n- Detour no longer appears twice in the Android chooser for the same link. The two overlapping link handlers are now one.\n- A crash when an app was installed or removed while Detour was running on Android 14 and newer.",
     assets: ARCHES.map((a) => ({
-      name: `detour-${a}-v0.2.0.apk`,
-      browser_download_url: `${GITHUB}/releases/download/v0.2.0/detour-${a}-v0.2.0.apk`,
-      size: a === 'universal' ? 24528375 : a === 'arm64-v8a' ? 14887360 : 14222362
+      name: `detour-${a}-v0.2.5.apk`,
+      browser_download_url: `${GITHUB}/releases/download/v0.2.5/detour-${a}-v0.2.5.apk`
     }))
   };
   const FALLBACK_BETA = {
@@ -396,9 +395,9 @@
       if (isBeta) {
         hlTitle.textContent = 'Beta highlight:';
         hlText.textContent = 'safe regex rules, named targets, source-app scoping, and a fallback browser.';
-      } else if (rel.tag_name === 'v0.2.0') {
-        hlTitle.textContent = 'In v0.2.0:';
-        hlText.textContent = 'two-stage download picker, quieter logs, sheet fixes, and signed APKs for every CPU type.';
+      } else if (rel.tag_name === 'v0.2.5') {
+        hlTitle.textContent = 'In v0.2.5:';
+        hlText.textContent = 'link editing and undo, the in-app updater, the faster sheet, and the Instagram share-link cleaner.';
       } else {
         hlTitle.textContent = 'In this release:';
         hlText.textContent = 'open the changelog for every fix and new feature.';

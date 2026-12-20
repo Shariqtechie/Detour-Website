@@ -50,7 +50,7 @@
         "applicationCategory": "UtilitiesApplication",
         "downloadUrl": "https://github.com/Shariqtechie/Detour/releases/latest",
         "image": "https://detourapp.pages.dev/assets/img/icon-512.png",
-        "softwareVersion": "v0.2.0",
+        "softwareVersion": "0.2.5",
         "screenshot": [
           "https://detourapp.pages.dev/assets/img/screenshot1.webp",
           "https://detourapp.pages.dev/assets/img/screenshot2.webp",
@@ -207,7 +207,7 @@
             <span class="chip"><span class="ms" aria-hidden="true">android</span>Android</span>
             <span class="chip"><span class="ms" aria-hidden="true">verified_user</span>No ads · No telemetry</span>
             <span class="chip"><span class="ms" aria-hidden="true">code</span>Open source</span>
-            <span class="chip chip--version"><span class="ms" aria-hidden="true">new_releases</span><span id="hero-version">v0.2.0</span></span>
+            <span class="chip chip--version"><span class="ms" aria-hidden="true">new_releases</span><span id="hero-version">v0.2.5</span></span>
           </div>
         </div>
 
@@ -296,7 +296,7 @@
                   <div class="rule-card rule-card--soft">
                     <span class="app-ico ico-private"><span class="ms" aria-hidden="true">shield</span></span>
                     <span class="rule-text"><b>Fallback browser</b><small>When the target app is gone</small></span>
-                    <span class="rule-tag">Beta</span>
+                    <span class="rule-tag">Experimental</span>
                   </div>
                   <div class="toggle-row"><span><b>Open unruled links directly</b><small>Uses the fallback browser</small></span><i aria-hidden="true"></i></div>
                   <div class="beta-note"><span class="ms" aria-hidden="true">auto_awesome</span>Safe regex · named targets · source-app rules</div>
@@ -340,7 +340,7 @@
       <div class="marquee-track">
         <div class="marquee-group">
           <span class="marquee-item"><i class="m-dot"></i>Domain rules</span>
-          <span class="marquee-item"><i class="m-dot"></i>Safe regex rules · beta</span>
+          <span class="marquee-item"><i class="m-dot"></i>Experimental routing rules</span>
           <span class="marquee-item"><i class="m-dot"></i>No ads</span>
           <span class="marquee-item"><i class="m-dot"></i>Private browsing</span>
           <span class="marquee-item"><i class="m-dot"></i>Download manager picker</span>
@@ -350,7 +350,7 @@
         </div>
         <div class="marquee-group">
           <span class="marquee-item"><i class="m-dot"></i>Domain rules</span>
-          <span class="marquee-item"><i class="m-dot"></i>Safe regex rules · beta</span>
+          <span class="marquee-item"><i class="m-dot"></i>Experimental routing rules</span>
           <span class="marquee-item"><i class="m-dot"></i>No ads</span>
           <span class="marquee-item"><i class="m-dot"></i>Private browsing</span>
           <span class="marquee-item"><i class="m-dot"></i>Download manager picker</span>
@@ -426,7 +426,7 @@
             <div class="shape-ico"><span class="ms" aria-hidden="true">auto_fix_high</span></div>
             <div>
               <h3>Clean the link first</h3>
-              <p>ClearURLs strips tracking parameters. LibRedirect and Amp2Html send you to cleaner, lighter pages.</p>
+              <p>ClearURLs strips tracking parameters, and an optional helper cleans Instagram share links to their post or reel. LibRedirect and Amp2Html send you to cleaner, lighter pages.</p>
             </div>
           </article>
 
@@ -443,8 +443,8 @@
             <span class="card-num" aria-hidden="true">07</span>
             <div class="shape-ico"><span class="ms" aria-hidden="true">rule</span></div>
             <div>
-              <h3>Routing rules, leveled up <span class="tag tag--amber">Beta</span></h3>
-              <p>Safe regex host rules, named targets shared across rules, source-app scoping, a fallback browser when a target app is gone, and a roomy full-screen rule editor. In beta now on the <code>feature/routing-rules</code> branch.</p>
+              <h3>Routing rules, leveled up <span class="tag tag--amber">Experimental</span></h3>
+              <p>Turn on “Enable new domain rules” in Settings → Advanced → Experiments for safe regex host rules, named targets shared by several hosts, source-app scoping, a fallback browser, and per-host rules that work even with a default browser.</p>
             </div>
           </article>
 
@@ -462,7 +462,7 @@
             <div class="shape-ico shape-ico--violet"><span class="ms" aria-hidden="true">system_update</span></div>
             <div>
               <h3>Updates built in</h3>
-              <p>Stable and beta channels, background checks, resumable downloads, and SHA-256 plus signature checks.</p>
+              <p>Stable and beta channels, background checks, notifications, an update sheet, resumable downloads, and checksum plus signature checks.</p>
             </div>
           </article>
 
@@ -477,6 +477,15 @@
 
           <article class="card s6 tone-indigo" data-reveal-item data-spotlight>
             <span class="card-num" aria-hidden="true">11</span>
+            <div class="shape-ico"><span class="ms" aria-hidden="true">auto_fix_high</span></div>
+            <div>
+              <h3>Edit links and undo</h3>
+              <p>Tap the pencil or the URL in the sheet to edit a link in a popup, in portrait or landscape. Undo restores the original link; its controls are in Settings → Bottom sheet.</p>
+            </div>
+          </article>
+
+          <article class="card s6" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">12</span>
             <div class="shape-ico"><span class="ms" aria-hidden="true">layers</span></div>
             <div>
               <h3>Plays nice with LinkSheet</h3>
@@ -484,12 +493,12 @@
             </div>
           </article>
 
-          <article class="card s6" data-reveal-item data-spotlight>
-            <span class="card-num" aria-hidden="true">12</span>
+          <article class="card" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">13</span>
             <div class="shape-ico shape-ico--cyan"><span class="ms" aria-hidden="true">lock</span></div>
             <div>
               <h3>Quiet by default</h3>
-              <p>No data prompt on first launch. Logs stay off unless you turn them on. Nothing to sign up for, nothing tracked.</p>
+              <p>No data prompt on first launch. The log is saved to disk so it survives a crash or restart, and you can turn that off in Settings → Privacy. Nothing to sign up for, nothing tracked.</p>
             </div>
           </article>
         </div>
@@ -535,7 +544,7 @@
 
         <div class="how-note" data-reveal="fade-up">
           <div class="how-note-copy">
-            <span class="tag tag--amber">Beta</span>
+            <span class="tag tag--amber">Experimental</span>
             <p><b>Prefer no sheet at all?</b> Turn on “Open unruled links directly” and unruled web links open straight in your fallback browser. Rules still win first. Off by default.</p>
           </div>
           <div class="toggle-mock" aria-hidden="true"><i></i></div>
@@ -829,7 +838,7 @@
           </details>
           <details class="faq-item" data-reveal-item>
             <summary>Does Detour collect any data?<span class="ms" aria-hidden="true">add</span></summary>
-            <p>No. There are no ads, no telemetry, and no data-collection prompt on first install. Usage metrics are off by default. Logs stay in memory only unless you enable log persistence.</p>
+            <p>No. There are no ads, no telemetry, and no data-collection prompt on first install. Usage metrics are off by default. The log is saved to disk so it survives a crash or restart; you can turn that off with “Disable log persistence” in Settings → Privacy.</p>
           </details>
           <details class="faq-item" data-reveal-item>
             <summary>What is the difference between “Always” and a domain rule?<span class="ms" aria-hidden="true">add</span></summary>
@@ -841,7 +850,7 @@
           </details>
           <details class="faq-item" data-reveal-item>
             <summary>How do I try the new routing rules?<span class="ms" aria-hidden="true">add</span></summary>
-            <p>Install the latest Beta build from the download card above. It has safe regex host rules, named targets, source-app scoping, the fallback browser, and the full-screen rule editor. Every rule saves right from the editor.</p>
+            <p>Turn on “Enable new domain rules” in Settings → Advanced → Experiments to show the Domain rules screen. These rules are experimental. They add safe regex host rules, named targets shared by several hosts, source-app scoping, a fallback browser, and per-host rules that work even with a default browser.</p>
           </details>
         </div>
       </div>

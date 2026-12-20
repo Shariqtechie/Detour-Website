@@ -36,7 +36,7 @@
         "description": "Detour is an independent, maintained fork of LinkSheet. See what both apps share, what Detour adds, and how to install them side by side.",
         "inLanguage": "en",
         "datePublished": "2026-12-17",
-        "dateModified": "2026-12-18",
+        "dateModified": "2026-12-20",
         "author": { "@type": "Person", "name": "Shariqtechie", "url": "https://github.com/Shariqtechie" },
         "publisher": { "@type": "Person", "name": "Shariqtechie", "url": "https://github.com/Shariqtechie" },
         "mainEntityOfPage": { "@type": "WebPage", "@id": "https://detourapp.pages.dev/detour-vs-linksheet" },
@@ -171,7 +171,7 @@
           <span class="eyebrow" data-hero-copy><span class="ms" aria-hidden="true">layers</span>Guide</span>
           <h1 class="display guide-title" data-hero-title>Detour vs LinkSheet</h1>
           <p class="lead" data-hero-copy>Detour is an independent, maintained fork of LinkSheet. This page says what that means, what Detour adds, and how to run both at once.</p>
-          <p class="guide-updated" data-hero-copy>Last updated: <time datetime="2026-12-18">December 18, 2026</time></p>
+          <p class="guide-updated" data-hero-copy>Last updated: <time datetime="2026-12-20">December 20, 2026</time></p>
           <div class="hero-cta">
             <span class="magnetic" data-magnetic="0.2" data-hero-cta data-cursor-label="Download">
               <a href="#downloads" class="btn btn--primary btn--glow">
@@ -268,7 +268,7 @@
             <span class="eyebrow" data-reveal="fade-up"><span class="ms" aria-hidden="true">auto_awesome</span>Stable channel</span>
             <h2 class="h2" data-motion-text="words">What Detour adds</h2>
           </div>
-          <p class="lead" data-reveal="fade-up">Detour is a maintained fork with its own fixes and features on top. In the current stable line (v0.2.0 and v0.1.0) it adds:</p>
+          <p class="lead" data-reveal="fade-up">Detour is a maintained fork with its own fixes and features on top. In the current stable line (v0.2.5) it adds:</p>
         </div>
 
         <div class="bento" data-reveal-group>
@@ -277,7 +277,7 @@
             <div class="shape-ico"><span class="ms" aria-hidden="true">alt_route</span></div>
             <div>
               <h3>Domain rules.</h3>
-              <p>Send <code>example.com</code> (the domain and its subdomains) or <code>*.example.com</code> (subdomains only) to one app. An exact “Always” choice still wins over a rule.</p>
+              <p>Send <code>example.com</code> (the domain and its subdomains) or <code>*.example.com</code> (subdomains only) to one app. An exact “Always” choice still wins over a rule. The new routing rule types are experimental; see below.</p>
             </div>
           </article>
 
@@ -321,8 +321,8 @@
             <span class="card-num" aria-hidden="true">10</span>
             <div class="shape-ico"><span class="ms" aria-hidden="true">system_update</span></div>
             <div>
-              <h3>Built-in updater.</h3>
-              <p>Check for updates in Settings → About, with SHA-256 verification of the APK.</p>
+              <h3>In-app updater.</h3>
+              <p>Stable and beta channels, background checks, notifications, an update sheet, resumable downloads, and checksum plus signature checks. Beta builds are published as pre-releases, and at most 3 are kept.</p>
             </div>
           </article>
 
@@ -331,7 +331,7 @@
             <div class="shape-ico shape-ico--cyan"><span class="ms" aria-hidden="true">shield</span></div>
             <div>
               <h3>Quieter first run.</h3>
-              <p>No donation or Discord prompts, and no data-collection prompt on first install. Logs stay in memory unless you turn persistence on.</p>
+              <p>No donation or Discord prompts, and no data-collection prompt on first install. The log is written to disk while the app runs, so it survives a crash or restart. “Disable log persistence” in Settings → Privacy stops this.</p>
             </div>
           </article>
 
@@ -340,76 +340,76 @@
             <div class="shape-ico shape-ico--violet"><span class="ms" aria-hidden="true">auto_fix_high</span></div>
             <div>
               <h3>Sheet fixes.</h3>
-              <p>The grid layout picks the right app when private-browsing entries are present, plus fixes for search and try again on unparsable links.</p>
+              <p>Detour no longer appears twice in the Android chooser, and apps that cannot be launched are no longer listed. On tablets the sheet keeps up with its content, and taps are no longer swallowed while it animates.</p>
+            </div>
+          </article>
+
+          <article class="card s4" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">13</span>
+            <div class="shape-ico shape-ico--cyan"><span class="ms" aria-hidden="true">auto_fix_high</span></div>
+            <div>
+              <h3>Link editing and undo.</h3>
+              <p>Tap the pencil or the URL in the sheet to edit the link in a popup, in portrait or landscape. Undo restores the original link. The “Show undo button” switch and undo controls are in Settings → Bottom sheet.</p>
+            </div>
+          </article>
+
+          <article class="card s4" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">14</span>
+            <div class="shape-ico shape-ico--violet"><span class="ms" aria-hidden="true">bolt</span></div>
+            <div>
+              <h3>Faster sheet, one-back close.</h3>
+              <p>The app list shows at once while the link preview and Download button fill in the background. “Close with one back gesture” closes the sheet at any height; it is off by default.</p>
+            </div>
+          </article>
+
+          <article class="card s4" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">15</span>
+            <div class="shape-ico shape-ico--blue"><span class="ms" aria-hidden="true">link</span></div>
+            <div>
+              <h3>Instagram share-link cleaner.</h3>
+              <p>Off by default in ClearURLs settings. It resolves share links to their canonical post or reel.</p>
+            </div>
+          </article>
+
+          <article class="card s6" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">16</span>
+            <div class="shape-ico shape-ico--cyan"><span class="ms" aria-hidden="true">widgets</span></div>
+            <div>
+              <h3>More control over the sheet.</h3>
+              <p>Show or hide the “Open with” header. Action bar buttons can hide their labels under Settings → Bottom sheet → Action bar → Button labels; labels stay on by default, and screen readers still announce each button.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ══════════════ BETA CHANNEL ══════════════ -->
+    <!-- ══════════════ EXPERIMENTAL: ROUTING RULES ══════════════ -->
     <section class="section">
       <div class="container">
         <div class="sec-head">
           <div>
-            <span class="eyebrow" data-reveal="fade-up"><span class="ms" aria-hidden="true">rule</span><span class="tag tag--amber">Beta</span></span>
-            <h2 class="h2" data-motion-text="words">In the Beta channel</h2>
+            <span class="eyebrow" data-reveal="fade-up"><span class="ms" aria-hidden="true">rule</span>Experimental</span>
+            <h2 class="h2" data-motion-text="words">Routing rules in experiments</h2>
           </div>
-          <p class="lead" data-reveal="fade-up">The latest Beta builds add more, marked as Beta because they are still being tested:</p>
+          <p class="lead" data-reveal="fade-up">Turn on “Enable new domain rules” in <strong>Settings → Advanced → Experiments</strong> to show the Domain rules screen. These rules are experimental:</p>
         </div>
 
         <div class="bento" data-reveal-group>
-          <article class="card s4 tone-beta" data-reveal-item data-spotlight>
-            <span class="card-num" aria-hidden="true">13</span>
+          <article class="card s6 tone-beta" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">17</span>
             <div class="shape-ico"><span class="ms" aria-hidden="true">rule</span></div>
             <div>
-              <h3>Routing rules, leveled up <span class="tag tag--amber">Beta</span></h3>
-              <p>Safe regex host rules (validated so a pattern cannot freeze the sheet), named targets shared across rules, source-app scoping, a fallback browser when a target app is gone, and a full-screen rule editor.</p>
+              <h3>New rule types <span class="tag tag--amber">Experimental</span></h3>
+              <p>Rules have a kind, an optional source app, and optional named targets that several hosts can share. A rule can match the host with a regex, for example <code>^(.+\.)?example\.com$</code>; only patterns that are safe to match are accepted. Per-host rules apply even when a default browser is selected, and a matching rule still opens its app directly.</p>
             </div>
           </article>
 
-          <article class="card s4" data-reveal-item data-spotlight>
-            <span class="card-num" aria-hidden="true">14</span>
+          <article class="card s6" data-reveal-item data-spotlight>
+            <span class="card-num" aria-hidden="true">18</span>
             <div class="shape-ico shape-ico--violet"><span class="ms" aria-hidden="true">shortcut</span></div>
             <div>
-              <h3>Open unruled links directly</h3>
-              <p>Unruled web links go straight to the fallback browser, skipping the sheet. Rules still win first. Off by default.</p>
-            </div>
-          </article>
-
-          <article class="card s4" data-reveal-item data-spotlight>
-            <span class="card-num" aria-hidden="true">15</span>
-            <div class="shape-ico shape-ico--blue"><span class="ms" aria-hidden="true">autorenew</span></div>
-            <div>
-              <h3>Updater channels</h3>
-              <p>Stable and beta channels, background checks, resumable downloads, and checksum plus signature checks.</p>
-            </div>
-          </article>
-
-          <article class="card s4" data-reveal-item data-spotlight>
-            <span class="card-num" aria-hidden="true">16</span>
-            <div class="shape-ico shape-ico--cyan"><span class="ms" aria-hidden="true">auto_fix_high</span></div>
-            <div>
-              <h3>Link editing</h3>
-              <p>Edit a link in a popup, with an undo capsule after a share or a ClearURLs clean.</p>
-            </div>
-          </article>
-
-          <article class="card s4" data-reveal-item data-spotlight>
-            <span class="card-num" aria-hidden="true">17</span>
-            <div class="shape-ico shape-ico--violet"><span class="ms" aria-hidden="true">touch_app</span></div>
-            <div>
-              <h3>One-back close</h3>
-              <p>A single back gesture closes the sheet at any height. Off by default.</p>
-            </div>
-          </article>
-
-          <article class="card s4" data-reveal-item data-spotlight>
-            <span class="card-num" aria-hidden="true">18</span>
-            <div class="shape-ico shape-ico--cyan"><span class="ms" aria-hidden="true">bolt</span></div>
-            <div>
-              <h3>Faster sheet</h3>
-              <p>The app list appears at once while the link preview and download check load in the background.</p>
+              <h3>Fallback browser <span class="tag tag--amber">Experimental</span></h3>
+              <p>Set a fallback browser for a rule whose app is gone or cannot open the link. Named targets can be added, renamed, re-pointed, and deleted from the rules screen. Rules can be scoped to the app that sent the link; links from an unknown app match only unscoped rules. “Open unruled links directly” now uses the fallback browser for links that no rule matches.</p>
             </div>
           </article>
         </div>
